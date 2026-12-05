@@ -109,7 +109,42 @@ See [tester responsibility mapping](docs/08-testing-role-replacement/responsibil
 | 9. Existing bank release authority | Existing CI/CD and change controls determine whether the independently assessed artifact may be promoted. ATAP does not autonomously deploy to production. |
 | Cross-cutting learning | GEAP Evaluation, Topology, Online Monitors, Optimizer and production feedback help identify candidate improvements. Changes to skills, agents and tests require controlled validation and promotion. |
 
-**Agent design (logical roles, not deployment count):** The Requirements Agent, Risk & Impact Agent, Test Engineering Agent, Execution Coordinator, Exploratory Agent, Defect Resolution Agent, Quality Intelligence Agent and Independent Critic are logical roles coordinated by ADK. They need not each be separately deployed services. The critic challenges reasoning and coverage; the separate deterministic verifier establishes evidence validity.
+### Agent design — Core intelligence of ATAP
+
+ATAP uses Google ADK and Gemini Enterprise Agent Platform (GEAP) to coordinate specialised agent roles across the quality engineering lifecycle.
+
+| Agent | Core responsibility | Key inputs | Expected outputs |
+| --- | --- | --- | --- |
+| **Requirements Agent** | Understand requirements and identify specification gaps. | Business requirements, specifications, acceptance criteria. | Clarifications, requirement gaps and proposed testing obligations. |
+| **Risk & Impact Agent** | Assess change impact and recommend risk-based testing. | Code changes, dependencies, historical defects and policies. | Impact assessment and recommended testing coverage. |
+| **Test Engineering Agent** | Design, generate, maintain and reuse tests. | Approved requirements, existing tests and skills. | Test plans, test cases, automation assets and coverage mappings. |
+| **Execution Coordinator** | Coordinate test execution, data and environments. | Test plans, runners, environments and resource policies. | Execution results and evidence references. |
+| **Exploratory Agent** | Discover unexpected application behaviours. | Application context, user journeys and risk boundaries. | Reproducible findings, edge cases and proposed regression tests. |
+| **Defect Resolution Agent** | Investigate failures and recommend remediation. | Failed tests, logs, traces and code changes. | Defect classification, probable root causes and retest requests. |
+| **Quality Intelligence Agent** | Maintain quality knowledge and identify improvements. | Testing history, approved knowledge, evaluations and feedback. | Quality insights, coverage gaps and candidate improvements. |
+| **Independent Critic** | Challenge reasoning, assumptions and testing completeness. | Agent outputs, test plans, evidence and mandatory obligations. | Evidence gaps, inconsistencies and reassessment requests. |
+
+#### ADK Quality Orchestrator
+
+The orchestrator selects appropriate agent roles, skills and deterministic tools based on the testing objective, application risk and approved policy.
+
+These are **logical responsibilities, not mandatory independent deployments**. Not every agent is required for every testing request.
+
+#### Independent assurance boundary
+
+The Independent Critic challenges reasoning and coverage but cannot authorise releases. A separate deterministic verifier validates execution evidence, protected business oracles and mandatory obligations before returning **PASS, BLOCK or REVIEW**.
+
+Existing bank release authorities retain deployment control.
+
+#### Implementation principles
+
+- Prefer qualified Google-native capabilities.
+- Use agents for reasoning and deterministic software for predictable execution.
+- Keep human intervention focused on exceptions and independent assurance.
+- Govern continuous learning through evaluation, human approval and version-controlled promotion.
+- Introduce additional complexity only when justified by measurable business value.
+
+See [agent specifications](specs/agents/), [reusable skills](specs/skills/) and [independent evidence](specs/assurance/evidence-v3.md).
 
 **Design sources:** [Normative v0.3 architecture](docs/04-architecture/target-v3.md) · [Editable Mermaid diagram atlas](docs/11-architecture-diagrams/README.md) · [GEAP governance](docs/04-architecture/geap-native-governance.md) · [Sandbox trust boundaries](docs/04-architecture/sandbox-trust-boundaries.md) · [Australian deployment profile](docs/04-architecture/australian-deployment-profile.md)
 
