@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bank profile",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "bank_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "const": "draft"
+    },
+    "core_version": {
+      "const": "0.3.0"
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identity_issuer_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "key_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "storage_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_adapter": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ci_adapter": {
+      "type": "string",
+      "minLength": 1
+    },
+    "execution_adapters": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "domain_pack_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "allow_global_fallback": {
+      "const": false
+    }
+  },
+  "required": [
+    "bank_id",
+    "status",
+    "core_version",
+    "region",
+    "identity_issuer_ref",
+    "policy_ref",
+    "key_ref",
+    "storage_ref",
+    "source_adapter",
+    "ci_adapter",
+    "execution_adapters",
+    "domain_pack_refs",
+    "allow_global_fallback"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "tenant_id": "synthetic-payments",
+  "service_id": "transfer-demo",
+  "repo_id": "example/transfer-demo",
+  "spec_id": "PAY-SPEC-001",
+  "spec_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "commit_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "environment": "qa",
+  "policy_version": "pilot-v0.1",
+  "artifact_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "config_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "suite_revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "fixture_id": "synthetic-balances-v1",
+  "fixture_digest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "job_id": "demo-job-001",
+  "evidence_id": "demo-evidence-001",
+  "runner_id": "demo-runner-untrusted-placeholder",
+  "attempt": 1,
+  "started_at": "2026-12-04T00:00:00Z",
+  "finished_at": "2026-12-04T00:01:00Z",
+  "results": [
+    {
+      "case_id": "PAY-T01",
+      "criterion_ids": [
+        "PAY-AC01"
+      ],
+      "outcome": "PASS",
+      "artifact_hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "case_id": "PAY-T02",
+      "criterion_ids": [
+        "PAY-AC02"
+      ],
+      "outcome": "PASS",
+      "artifact_hash": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    {
+      "case_id": "PAY-T03",
+      "criterion_ids": [
+        "PAY-AC03"
+      ],
+      "outcome": "PASS",
+      "artifact_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    {
+      "case_id": "PAY-T04",
+      "criterion_ids": [
+        "PAY-AC04"
+      ],
+      "outcome": "FAIL",
+      "artifact_hash": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    {
+      "case_id": "PAY-T05",
+      "criterion_ids": [
+        "PAY-AC05"
+      ],
+      "outcome": "PASS",
+      "artifact_hash": "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+    }
+  ],
+  "log_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "signature_ref": "UNSIGNED_EXAMPLE_NOT_VALID"
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Entitled service catalogue",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "service_catalogue_id": {
+            "enum": [
+              "SVC-01",
+              "SVC-02",
+              "SVC-03",
+              "SVC-04",
+              "SVC-05",
+              "SVC-06",
+              "SVC-07",
+              "SVC-08",
+              "SVC-09",
+              "SVC-10",
+              "SVC-11",
+              "SVC-12",
+              "SVC-13",
+              "SVC-14"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "service_catalogue_id",
+          "version",
+          "display_name"
+        ]
+      }
+    }
+  },
+  "required": [
+    "services"
+  ]
+}

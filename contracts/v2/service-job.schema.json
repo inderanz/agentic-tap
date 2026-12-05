@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ATAP service job request v2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "2.0"
+    },
+    "service_catalogue_id": {
+      "enum": [
+        "SVC-01",
+        "SVC-02",
+        "SVC-03",
+        "SVC-04",
+        "SVC-05",
+        "SVC-06",
+        "SVC-07",
+        "SVC-08",
+        "SVC-09",
+        "SVC-10",
+        "SVC-11",
+        "SVC-12",
+        "SVC-13",
+        "SVC-14"
+      ]
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "service_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "repo_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spec_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "idempotency_key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation_input_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation_input_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "environment": {
+      "enum": [
+        "local",
+        "dev",
+        "qa",
+        "sit",
+        "uat",
+        "preprod"
+      ]
+    },
+    "artifact_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "config_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    }
+  },
+  "required": [
+    "schema_version",
+    "service_catalogue_id",
+    "tenant_id",
+    "service_id",
+    "repo_id",
+    "spec_ref",
+    "source_revision",
+    "idempotency_key",
+    "operation_input_ref",
+    "operation_input_digest",
+    "environment"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "service_catalogue_id": {
+            "enum": [
+              "SVC-07",
+              "SVC-08",
+              "SVC-09",
+              "SVC-10",
+              "SVC-11",
+              "SVC-13"
+            ]
+          }
+        },
+        "required": [
+          "service_catalogue_id"
+        ]
+      },
+      "then": {
+        "required": [
+          "artifact_digest",
+          "config_digest"
+        ]
+      }
+    }
+  ]
+}

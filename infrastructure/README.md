@@ -1,0 +1,2 @@
+# Infrastructure specification boundary
+No Terraform deployment generated without bank project, network, quota, region, IAM, KMS and feature approval. Use [AU deployment](../docs/04-architecture/australian-deployment-profile.md) and [qualification](../docs/07-delivery/v3-implementation-and-qualification.md). Separate state and identity per bank/env; approved IaC plan and two-person release where required. No live resources.

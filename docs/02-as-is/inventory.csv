@@ -1,0 +1,2 @@
+service_id,domain,risk_tier,owner,scm,requirements,test_management,unit_runner,api_runner,ui_runner,ci,cd,envs,data_classification,approval_policy,existing_ai,observed_evidence,status
+EXAMPLE_ONLY,payments,high,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,TBD,synthetic,TBD,TBD,TBD,unverified

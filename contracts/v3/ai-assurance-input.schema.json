@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI assurance request",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "app_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "model_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prompt_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "skill_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "config_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "policy_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "enum": [
+        "local",
+        "dev",
+        "qa",
+        "sit",
+        "uat",
+        "preprod"
+      ]
+    }
+  },
+  "required": [
+    "app_id",
+    "dataset_digest",
+    "model_ref",
+    "prompt_digest",
+    "skill_digest",
+    "config_digest",
+    "policy_ref",
+    "environment"
+  ]
+}

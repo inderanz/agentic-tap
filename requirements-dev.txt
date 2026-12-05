@@ -1,0 +1,2 @@
+jsonschema>=4.23,<5
+# Pin exact approved version and hashes during implementation; offline tool dependency only.

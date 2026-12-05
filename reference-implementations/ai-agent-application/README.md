@@ -1,0 +1,2 @@
+# AI application reference plan (not executed)
+Synthetic customer FAQ/RAG agent with protected truth dataset and mock tool permissions. Seed unsupported answer, prompt injection, prohibited transfer tool and stale citation. Evaluate task success and safety with GEAP Evaluation, independent deterministic tool audit and confidence intervals across repeated samples. Actual GEAP deployment, model/SDK qualification and evaluation results outstanding.

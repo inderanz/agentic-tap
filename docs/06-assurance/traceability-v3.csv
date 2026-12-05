@@ -1,0 +1,13 @@
+feature_spec,business_requirement,product_requirement,acceptance_test,status
+SPEC-023,BR-16,FR-30,AT-36,draft-not-production-qualified
+SPEC-024,BR-17,FR-31,AT-37,draft-not-production-qualified
+SPEC-025,BR-18,NFR-15,AT-38,draft-not-production-qualified
+SPEC-026,BR-19,FR-32,AT-39,draft-not-production-qualified
+SPEC-027,BR-16,FR-33,AT-40,draft-not-production-qualified
+SPEC-028,BR-19,FR-34,AT-41,draft-not-production-qualified
+SPEC-029,BR-17,FR-35,AT-42,draft-not-production-qualified
+SPEC-030,BR-20,FR-36,AT-43,draft-not-production-qualified
+SPEC-031,BR-21,NFR-16,AT-44,draft-not-production-qualified
+SPEC-032,BR-20,FR-37,AT-45,draft-not-production-qualified
+SPEC-033,BR-19,FR-38,AT-46,draft-not-production-qualified
+SPEC-034,BR-22,FR-39,AT-47,draft-not-production-qualified

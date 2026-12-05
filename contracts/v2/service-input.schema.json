@@ -1,0 +1,481 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ATAP service input document",
+  "oneOf": [
+    {
+      "title": "SVC-01",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_catalogue_id",
+        "spec_digest",
+        "rule_refs",
+        "criterion_ids"
+      ],
+      "properties": {
+        "service_catalogue_id": {
+          "const": "SVC-01"
+        },
+        "spec_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "rule_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "criterion_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    {
+      "title": "SVC-02",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_catalogue_id",
+        "spec_digest",
+        "impact_snapshot_id",
+        "risk_profile_ref",
+        "mandatory_manifest_ref"
+      ],
+      "properties": {
+        "service_catalogue_id": {
+          "const": "SVC-02"
+        },
+        "spec_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "impact_snapshot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk_profile_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mandatory_manifest_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "title": "SVC-03",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_catalogue_id",
+        "plan_ref",
+        "source_revision",
+        "skill_manifest_digest",
+        "framework_version",
+        "oracle_digest"
+      ],
+      "properties": {
+        "service_catalogue_id": {
+          "const": "SVC-03"
+        },
+        "plan_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "skill_manifest_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "framework_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "oracle_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      }
+    },
+    {
+      "title": "SVC-04",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_catalogue_id",
+        "fixture_schema_ref",
+        "scenario_ref",
+        "seed",
+        "ttl_seconds",
+        "data_class"
+      ],
+      "properties": {
+        "service_catalogue_id": {
+          "const": "SVC-04"
+        },
+        "fixture_schema_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scenario_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "ttl_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "data_class": {
+          "const": "SYNTHETIC"
+        }
+      }
+    },
+    {
+      "title": "SVC-05",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_catalogue_id",
+        "artifact_digest",
+        "config_digest",
+        "topology_ref",
+        "ttl_seconds"
+      ],
+      "properties": {
+        "service_catalogue_id": {
+          "const": "SVC-05"
+        },
+        "artifact_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "config_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "topology_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ttl_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    {
+      "title": "SVC-06",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_catalogue_id",
+        "provider_contract_digest",
+        "scenario_refs",
+        "ttl_seconds"
+      ],
+      "properties": {
+        "service_catalogue_id": {
+          "const": "SVC-06"
+        },
+        "provider_contract_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "scenario_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "ttl_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    {
+      "title": "SVC-07",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_catalogue_id",
+        "plan_ref",
+        "case_manifest_digest",
+        "oracle_digest",
+        "fixture_lease_id",
+        "environment_lease_id",
+        "suite_revision"
+      ],
+      "properties": {
+        "service_catalogue_id": {
+          "const": "SVC-07"
+        },
+        "plan_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "case_manifest_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "oracle_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "fixture_lease_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment_lease_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "suite_revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "title": "SVC-08",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_catalogue_id",
+        "charter_ref",
+        "target_ref",
+        "environment_lease_id",
+        "fixture_lease_id",
+        "time_budget_seconds"
+      ],
+      "properties": {
+        "service_catalogue_id": {
+          "const": "SVC-08"
+        },
+        "charter_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment_lease_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fixture_lease_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time_budget_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    {
+      "title": "SVC-09",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_catalogue_id",
+        "load_profile_ref",
+        "threshold_ref",
+        "environment_lease_id",
+        "abort_policy_ref"
+      ],
+      "properties": {
+        "service_catalogue_id": {
+          "const": "SVC-09"
+        },
+        "load_profile_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "threshold_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment_lease_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "abort_policy_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "title": "SVC-10",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_catalogue_id",
+        "fault_profile_ref",
+        "environment_lease_id",
+        "blast_radius_ref",
+        "abort_policy_ref"
+      ],
+      "properties": {
+        "service_catalogue_id": {
+          "const": "SVC-10"
+        },
+        "fault_profile_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment_lease_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blast_radius_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "abort_policy_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "title": "SVC-11",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_catalogue_id",
+        "approved_scope_ref",
+        "scanner_profile_ref",
+        "environment_lease_id",
+        "control_refs"
+      ],
+      "properties": {
+        "service_catalogue_id": {
+          "const": "SVC-11"
+        },
+        "approved_scope_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scanner_profile_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "environment_lease_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "control_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    {
+      "title": "SVC-12",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_catalogue_id",
+        "failed_evidence_id",
+        "reproduction_ref"
+      ],
+      "properties": {
+        "service_catalogue_id": {
+          "const": "SVC-12"
+        },
+        "failed_evidence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reproduction_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    {
+      "title": "SVC-13",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_catalogue_id",
+        "execution_job_id",
+        "receipt_ids"
+      ],
+      "properties": {
+        "service_catalogue_id": {
+          "const": "SVC-13"
+        },
+        "execution_job_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "receipt_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    {
+      "title": "SVC-14",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_catalogue_id",
+        "signal_refs",
+        "sanitization_policy_ref"
+      ],
+      "properties": {
+        "service_catalogue_id": {
+          "const": "SVC-14"
+        },
+        "signal_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "sanitization_policy_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  ]
+}

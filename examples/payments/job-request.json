@@ -1,0 +1,18 @@
+{
+  "tenant_id": "synthetic-payments",
+  "service_id": "transfer-demo",
+  "repo_id": "example/transfer-demo",
+  "spec_id": "PAY-SPEC-001",
+  "spec_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "commit_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "environment": "qa",
+  "policy_version": "pilot-v0.1",
+  "artifact_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "config_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "suite_revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "fixture_id": "synthetic-balances-v1",
+  "fixture_digest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "operation": "submit_run",
+  "idempotency_key": "demo-only-001",
+  "plan_id": "demo-plan-001"
+}

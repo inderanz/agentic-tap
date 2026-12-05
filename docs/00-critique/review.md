@@ -1,0 +1,6 @@
+# Independent architecture review (baseline v0.1)
+Decision: accept inception as a foundation, reject unchanged production build. Qualitative scores: business/AS-IS 7.5, architecture 7.5, governance 8, GEAP alignment 8, SDD 7.5, lifecycle 5.5, autonomy 5, TaaS maturity 5, bank-wide role replacement 3.5, extensibility 6.5 (mean 6.35/10). Scores are opinions, not measured capability. v0.2 is designed to address gaps; no revised score is asserted until independent evidence exists.
+
+The former platform depended on explicit developer requests and existing CI. A complete service must also react to events, resolve cross-domain impact, arrange data and environments, maintain tests, explore unknown defects and provide measurable quality outcomes. It must not become an autonomous release approver. Retain reliable runners, bank controls, existing existing AI testing platforms investments and human independent assurance. The prior schema accepted empty PASS evidence and duplicate contradictory case IDs. Shapes alone cannot establish authenticity, freshness, completeness or policy compliance.
+
+Review disposition: all findings have proposed specifications; production closure requires executed acceptance and signed owner approval. See remediation register and benchmark protocol. Source claims and public a leading AU Bank history are not a confirmed internal inventory.

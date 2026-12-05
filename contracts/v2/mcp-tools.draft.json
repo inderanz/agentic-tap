@@ -1,0 +1,1083 @@
+{
+  "tools": [
+    {
+      "name": "submit_service_job",
+      "description": "Submit an authorized async service request; not a release approval.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ATAP service job request v2",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "2.0"
+          },
+          "service_catalogue_id": {
+            "enum": [
+              "SVC-01",
+              "SVC-02",
+              "SVC-03",
+              "SVC-04",
+              "SVC-05",
+              "SVC-06",
+              "SVC-07",
+              "SVC-08",
+              "SVC-09",
+              "SVC-10",
+              "SVC-11",
+              "SVC-12",
+              "SVC-13",
+              "SVC-14"
+            ]
+          },
+          "tenant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "service_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repo_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "spec_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operation_input_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operation_input_digest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "environment": {
+            "enum": [
+              "local",
+              "dev",
+              "qa",
+              "sit",
+              "uat",
+              "preprod"
+            ]
+          },
+          "artifact_digest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "config_digest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "schema_version",
+          "service_catalogue_id",
+          "tenant_id",
+          "service_id",
+          "repo_id",
+          "spec_ref",
+          "source_revision",
+          "idempotency_key",
+          "operation_input_ref",
+          "operation_input_digest",
+          "environment"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "service_catalogue_id": {
+                  "enum": [
+                    "SVC-07",
+                    "SVC-08",
+                    "SVC-09",
+                    "SVC-10",
+                    "SVC-11",
+                    "SVC-13"
+                  ]
+                }
+              },
+              "required": [
+                "service_catalogue_id"
+              ]
+            },
+            "then": {
+              "required": [
+                "artifact_digest",
+                "config_digest"
+              ]
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ATAP job status v2",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "ACCEPTED",
+              "PLANNING",
+              "WAITING_REVIEW",
+              "QUEUED",
+              "RUNNING",
+              "VERIFYING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCEL_REQUESTED",
+              "CLEANUP_PENDING",
+              "CANCELLED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "correlation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision": {
+            "enum": [
+              "PASS",
+              "BLOCK",
+              "REVIEW_REQUIRED",
+              "NOT_APPLICABLE",
+              "PENDING"
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "result_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id",
+          "state",
+          "revision",
+          "correlation_id",
+          "decision",
+          "reason_codes"
+        ]
+      }
+    },
+    {
+      "name": "review_spec",
+      "description": "Submit an authorized async service request; not a release approval.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ATAP service job request v2",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "2.0"
+          },
+          "service_catalogue_id": {
+            "const": "SVC-01"
+          },
+          "tenant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "service_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repo_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "spec_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operation_input_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operation_input_digest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "environment": {
+            "enum": [
+              "local",
+              "dev",
+              "qa",
+              "sit",
+              "uat",
+              "preprod"
+            ]
+          },
+          "artifact_digest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "config_digest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "schema_version",
+          "service_catalogue_id",
+          "tenant_id",
+          "service_id",
+          "repo_id",
+          "spec_ref",
+          "source_revision",
+          "idempotency_key",
+          "operation_input_ref",
+          "operation_input_digest",
+          "environment"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "service_catalogue_id": {
+                  "enum": [
+                    "SVC-07",
+                    "SVC-08",
+                    "SVC-09",
+                    "SVC-10",
+                    "SVC-11",
+                    "SVC-13"
+                  ]
+                }
+              },
+              "required": [
+                "service_catalogue_id"
+              ]
+            },
+            "then": {
+              "required": [
+                "artifact_digest",
+                "config_digest"
+              ]
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ATAP job status v2",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "ACCEPTED",
+              "PLANNING",
+              "WAITING_REVIEW",
+              "QUEUED",
+              "RUNNING",
+              "VERIFYING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCEL_REQUESTED",
+              "CLEANUP_PENDING",
+              "CANCELLED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "correlation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision": {
+            "enum": [
+              "PASS",
+              "BLOCK",
+              "REVIEW_REQUIRED",
+              "NOT_APPLICABLE",
+              "PENDING"
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "result_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id",
+          "state",
+          "revision",
+          "correlation_id",
+          "decision",
+          "reason_codes"
+        ]
+      }
+    },
+    {
+      "name": "plan_tests",
+      "description": "Submit an authorized async service request; not a release approval.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ATAP service job request v2",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "2.0"
+          },
+          "service_catalogue_id": {
+            "const": "SVC-02"
+          },
+          "tenant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "service_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repo_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "spec_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operation_input_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operation_input_digest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "environment": {
+            "enum": [
+              "local",
+              "dev",
+              "qa",
+              "sit",
+              "uat",
+              "preprod"
+            ]
+          },
+          "artifact_digest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "config_digest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "schema_version",
+          "service_catalogue_id",
+          "tenant_id",
+          "service_id",
+          "repo_id",
+          "spec_ref",
+          "source_revision",
+          "idempotency_key",
+          "operation_input_ref",
+          "operation_input_digest",
+          "environment"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "service_catalogue_id": {
+                  "enum": [
+                    "SVC-07",
+                    "SVC-08",
+                    "SVC-09",
+                    "SVC-10",
+                    "SVC-11",
+                    "SVC-13"
+                  ]
+                }
+              },
+              "required": [
+                "service_catalogue_id"
+              ]
+            },
+            "then": {
+              "required": [
+                "artifact_digest",
+                "config_digest"
+              ]
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ATAP job status v2",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "ACCEPTED",
+              "PLANNING",
+              "WAITING_REVIEW",
+              "QUEUED",
+              "RUNNING",
+              "VERIFYING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCEL_REQUESTED",
+              "CLEANUP_PENDING",
+              "CANCELLED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "correlation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision": {
+            "enum": [
+              "PASS",
+              "BLOCK",
+              "REVIEW_REQUIRED",
+              "NOT_APPLICABLE",
+              "PENDING"
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "result_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id",
+          "state",
+          "revision",
+          "correlation_id",
+          "decision",
+          "reason_codes"
+        ]
+      }
+    },
+    {
+      "name": "propose_tests",
+      "description": "Submit an authorized async service request; not a release approval.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ATAP service job request v2",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "2.0"
+          },
+          "service_catalogue_id": {
+            "const": "SVC-03"
+          },
+          "tenant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "service_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repo_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "spec_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operation_input_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operation_input_digest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "environment": {
+            "enum": [
+              "local",
+              "dev",
+              "qa",
+              "sit",
+              "uat",
+              "preprod"
+            ]
+          },
+          "artifact_digest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "config_digest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "schema_version",
+          "service_catalogue_id",
+          "tenant_id",
+          "service_id",
+          "repo_id",
+          "spec_ref",
+          "source_revision",
+          "idempotency_key",
+          "operation_input_ref",
+          "operation_input_digest",
+          "environment"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "service_catalogue_id": {
+                  "enum": [
+                    "SVC-07",
+                    "SVC-08",
+                    "SVC-09",
+                    "SVC-10",
+                    "SVC-11",
+                    "SVC-13"
+                  ]
+                }
+              },
+              "required": [
+                "service_catalogue_id"
+              ]
+            },
+            "then": {
+              "required": [
+                "artifact_digest",
+                "config_digest"
+              ]
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ATAP job status v2",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "ACCEPTED",
+              "PLANNING",
+              "WAITING_REVIEW",
+              "QUEUED",
+              "RUNNING",
+              "VERIFYING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCEL_REQUESTED",
+              "CLEANUP_PENDING",
+              "CANCELLED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "correlation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision": {
+            "enum": [
+              "PASS",
+              "BLOCK",
+              "REVIEW_REQUIRED",
+              "NOT_APPLICABLE",
+              "PENDING"
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "result_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id",
+          "state",
+          "revision",
+          "correlation_id",
+          "decision",
+          "reason_codes"
+        ]
+      }
+    },
+    {
+      "name": "submit_run",
+      "description": "Submit an authorized async service request; not a release approval.",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ATAP service job request v2",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "2.0"
+          },
+          "service_catalogue_id": {
+            "const": "SVC-07"
+          },
+          "tenant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "service_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repo_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "spec_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operation_input_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operation_input_digest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "environment": {
+            "enum": [
+              "local",
+              "dev",
+              "qa",
+              "sit",
+              "uat",
+              "preprod"
+            ]
+          },
+          "artifact_digest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "config_digest": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          }
+        },
+        "required": [
+          "schema_version",
+          "service_catalogue_id",
+          "tenant_id",
+          "service_id",
+          "repo_id",
+          "spec_ref",
+          "source_revision",
+          "idempotency_key",
+          "operation_input_ref",
+          "operation_input_digest",
+          "environment"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "service_catalogue_id": {
+                  "enum": [
+                    "SVC-07",
+                    "SVC-08",
+                    "SVC-09",
+                    "SVC-10",
+                    "SVC-11",
+                    "SVC-13"
+                  ]
+                }
+              },
+              "required": [
+                "service_catalogue_id"
+              ]
+            },
+            "then": {
+              "required": [
+                "artifact_digest",
+                "config_digest"
+              ]
+            }
+          }
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ATAP job status v2",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "ACCEPTED",
+              "PLANNING",
+              "WAITING_REVIEW",
+              "QUEUED",
+              "RUNNING",
+              "VERIFYING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCEL_REQUESTED",
+              "CLEANUP_PENDING",
+              "CANCELLED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "correlation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision": {
+            "enum": [
+              "PASS",
+              "BLOCK",
+              "REVIEW_REQUIRED",
+              "NOT_APPLICABLE",
+              "PENDING"
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "result_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id",
+          "state",
+          "revision",
+          "correlation_id",
+          "decision",
+          "reason_codes"
+        ]
+      }
+    },
+    {
+      "name": "get_job",
+      "description": "Authorized job operation; tenant scope is checked server-side.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ATAP job status v2",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "ACCEPTED",
+              "PLANNING",
+              "WAITING_REVIEW",
+              "QUEUED",
+              "RUNNING",
+              "VERIFYING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCEL_REQUESTED",
+              "CLEANUP_PENDING",
+              "CANCELLED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "correlation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision": {
+            "enum": [
+              "PASS",
+              "BLOCK",
+              "REVIEW_REQUIRED",
+              "NOT_APPLICABLE",
+              "PENDING"
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "result_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id",
+          "state",
+          "revision",
+          "correlation_id",
+          "decision",
+          "reason_codes"
+        ]
+      }
+    },
+    {
+      "name": "cancel_job",
+      "description": "Authorized job operation; tenant scope is checked server-side.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ATAP job status v2",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "ACCEPTED",
+              "PLANNING",
+              "WAITING_REVIEW",
+              "QUEUED",
+              "RUNNING",
+              "VERIFYING",
+              "SUCCEEDED",
+              "FAILED",
+              "CANCEL_REQUESTED",
+              "CLEANUP_PENDING",
+              "CANCELLED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "correlation_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "decision": {
+            "enum": [
+              "PASS",
+              "BLOCK",
+              "REVIEW_REQUIRED",
+              "NOT_APPLICABLE",
+              "PENDING"
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "result_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id",
+          "state",
+          "revision",
+          "correlation_id",
+          "decision",
+          "reason_codes"
+        ]
+      }
+    },
+    {
+      "name": "get_evidence",
+      "description": "Authorized job operation; tenant scope is checked server-side.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ATAP evidence references",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "receipt_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "decision_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "result_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id",
+          "receipt_ids"
+        ]
+      }
+    }
+  ]
+}

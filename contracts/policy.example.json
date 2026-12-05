@@ -1,0 +1,35 @@
+{
+  "version": "pilot-v0.1",
+  "status": "illustrative-not-approved",
+  "allowed_environments": [
+    "dev",
+    "qa"
+  ],
+  "production_write": false,
+  "max_targeted_rechecks": 2,
+  "mandatory_cases": [
+    "PAY-T01",
+    "PAY-T02",
+    "PAY-T03",
+    "PAY-T04",
+    "PAY-T05"
+  ],
+  "block_on": [
+    "invalid_signature",
+    "wrong_scope",
+    "stale_evidence",
+    "missing_case",
+    "failed_case",
+    "cancelled",
+    "unapproved_region",
+    "unapproved_fixture",
+    "unknown_outcome"
+  ],
+  "review_on": [
+    "flaky_result",
+    "high_risk",
+    "missing_required_human_approval"
+  ],
+  "release_authority": "existing-bank-change-process",
+  "note": "Policy resolved by trusted service; example does not authorise any actual action."
+}

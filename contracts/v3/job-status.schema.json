@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Job status",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "job_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "enum": [
+        "ADMITTED",
+        "DISCOVER",
+        "OBLIGATIONS",
+        "PLAN",
+        "RESERVE",
+        "EXECUTE",
+        "VERIFY",
+        "REPLAN",
+        "WAIT_HUMAN",
+        "SUCCEEDED",
+        "BLOCKED",
+        "REVIEW",
+        "FAILED",
+        "CANCELLED"
+      ]
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cleanup_pending": {
+      "type": "boolean"
+    },
+    "result_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "job_id",
+    "state",
+    "revision",
+    "cleanup_pending",
+    "result_ref"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "bank_id": "reference-bank",
+  "status": "draft",
+  "core_version": "0.3.0",
+  "region": "approved-region-TBD",
+  "identity_issuer_ref": "reference-bank:approved-issuer-TBD",
+  "policy_ref": "reference-bank:policy-TBD",
+  "key_ref": "reference-bank:keys-TBD",
+  "storage_ref": "reference-bank:storage-TBD",
+  "source_adapter": "gitlab",
+  "ci_adapter": "jenkins",
+  "execution_adapters": [
+    "selenium",
+    "playwright",
+    "legacy-batch"
+  ],
+  "domain_pack_refs": [
+    "payments"
+  ],
+  "allow_global_fallback": false
+}

@@ -1,0 +1,8 @@
+# v0.3 validation record
+Offline structural validation and synthetic local tests only. The original v1/v2 checks use simulated trust; v3 demo checks ephemeral HMAC signatures on local data, not trusted workload attestation. The v3 reference blocks the four earlier critique scenarios (unknown runner, unexpected fail, missing attempt history, excessive TTL). Additional checks cover tampering, scope mismatch, missing results, stale evidence, replay, cancellation and revocation. Actual local test execution is against synthetic Python code; not actual Tosca/Selenium/Playwright, GEAP, a leading AU Bank or bank data. No observed tester replacement, bank portability, productivity or financial ROI. Live conformance requires approved infrastructure, identity, adapters and independent benchmark. Recorded command output follows below after validation.
+
+## Executed checks (offline)
+- `validate_repo.py`: PASS, 31 original requirements, 20 original acceptance cases, 7 feature mappings, JSON and Markdown links.
+- `validate_v2.py`: PASS, 27 additional requirements, 15 acceptance IDs, 15 feature mappings, 13 negative reference checks, 14 service input checks and 8 MCP schemas (simulated trust).
+- `validate_v3.py`: PASS, 12 feature/acceptance mappings, two draft bank profiles, 16 service result shape checks, five MCP tool schemas, three executed synthetic payment outcomes and 14 diagram sources.
+- `python3 -m unittest discover -s tests -p 'test_v3*.py' -v`: 17 passed, including correct behavior and two seeded mutants, unapproved runner, unexpected failure, missing attempt, excessive TTL, signature tampering, raw result substitution, cross-bank scope, stale/missing evidence, cancellation, revocation, replay, empty pass and duplicate case.

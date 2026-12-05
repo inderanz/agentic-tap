@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resource lease v2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "lease_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "job_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resource_type": {
+      "enum": [
+        "DATA",
+        "ENVIRONMENT",
+        "STUB",
+        "RUNNER"
+      ]
+    },
+    "resource_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resource_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "fence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "state": {
+      "enum": [
+        "RESERVED",
+        "READY",
+        "REVOKED",
+        "CLEANUP_PENDING",
+        "CLEANED"
+      ]
+    }
+  },
+  "required": [
+    "lease_id",
+    "job_id",
+    "tenant_id",
+    "resource_type",
+    "resource_ref",
+    "resource_digest",
+    "fence",
+    "expires_at",
+    "state"
+  ]
+}

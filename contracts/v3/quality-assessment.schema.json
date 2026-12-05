@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quality assessment",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "assessment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "decision": {
+      "enum": [
+        "PASS",
+        "BLOCK",
+        "REVIEW"
+      ]
+    },
+    "assessment_complete": {
+      "type": "boolean"
+    },
+    "risk_level": {
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL",
+        "UNKNOWN"
+      ]
+    },
+    "requirements_coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mandatory": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verified": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "mandatory",
+        "verified"
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "severity": {
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL",
+              "UNKNOWN"
+            ]
+          },
+          "criterion_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "type",
+          "severity",
+          "criterion_id",
+          "evidence_ref"
+        ]
+      },
+      "minItems": 0
+    },
+    "next_action": {
+      "enum": [
+        "REMEDIATE_AND_RETEST",
+        "REQUEST_REVIEW",
+        "READY_FOR_EXISTING_GATE"
+      ]
+    },
+    "human_review_required": {
+      "type": "boolean"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "assessment_id",
+    "artifact_digest",
+    "decision",
+    "assessment_complete",
+    "risk_level",
+    "requirements_coverage",
+    "findings",
+    "next_action",
+    "human_review_required",
+    "evidence_refs"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "PASS"
+          }
+        },
+        "required": [
+          "decision"
+        ]
+      },
+      "then": {
+        "properties": {
+          "assessment_complete": {
+            "const": true
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "next_action": {
+            "const": "READY_FOR_EXISTING_GATE"
+          }
+        }
+      }
+    }
+  ]
+}

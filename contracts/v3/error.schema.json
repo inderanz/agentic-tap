@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Error",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "code": {
+      "enum": [
+        "UNAUTHORISED",
+        "INVALID_SCOPE",
+        "CONFLICT",
+        "UNSUPPORTED",
+        "CAPACITY",
+        "TIMEOUT",
+        "CANCELLED",
+        "EVIDENCE_MISSING",
+        "NOT_READY",
+        "INTERNAL"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retryable": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "code",
+    "message",
+    "correlation_id",
+    "retryable"
+  ]
+}

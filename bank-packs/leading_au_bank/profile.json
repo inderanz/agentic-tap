@@ -1,0 +1,22 @@
+{
+  "bank_id": "leading_au_bank",
+  "status": "draft",
+  "core_version": "0.3.0",
+  "region": "australia-southeast2",
+  "identity_issuer_ref": "leading_au_bank:approved-issuer-TBD",
+  "policy_ref": "leading_au_bank:policy-TBD",
+  "key_ref": "leading_au_bank:keys-TBD",
+  "storage_ref": "leading_au_bank:storage-TBD",
+  "source_adapter": "github",
+  "ci_adapter": "flux-gitops",
+  "execution_adapters": [
+    "tosca",
+    "selenium",
+    "playwright",
+    "ci"
+  ],
+  "domain_pack_refs": [
+    "payments"
+  ],
+  "allow_global_fallback": false
+}

@@ -1,0 +1,2 @@
+# Legacy batch reference plan (not executed)
+Synthetic input file, restricted submit/poll adapter, immutable batch ID and reconciliation oracle for counts and cents. Seed duplicate record and missing output; assert independently expected totals. Qualification needs actual approved legacy runner, versioned file schema, safe synthetic data, credentials, cancellation/timeout and output attestation. No live legacy integration.

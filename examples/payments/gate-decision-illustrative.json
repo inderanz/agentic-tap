@@ -1,0 +1,29 @@
+{
+  "tenant_id": "synthetic-payments",
+  "service_id": "transfer-demo",
+  "repo_id": "example/transfer-demo",
+  "spec_id": "PAY-SPEC-001",
+  "spec_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "commit_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "environment": "qa",
+  "policy_version": "pilot-v0.1",
+  "artifact_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "config_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "suite_revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+  "fixture_id": "synthetic-balances-v1",
+  "fixture_digest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "job_id": "demo-job-001",
+  "decision_id": "demo-decision-001",
+  "decision": "BLOCK",
+  "reasons": [
+    "PAY-T04 failed: duplicate debit",
+    "Illustrative unsigned receipt is not valid evidence"
+  ],
+  "evidence_ids": [
+    "demo-evidence-001"
+  ],
+  "issued_at": "2026-12-04T00:01:01Z",
+  "expires_at": "2026-12-04T00:06:01Z",
+  "policy_engine_id": "demo-policy-placeholder",
+  "signature_ref": "UNSIGNED_EXAMPLE_NOT_VALID"
+}

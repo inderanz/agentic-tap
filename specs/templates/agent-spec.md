@@ -1,0 +1,2 @@
+# AGENT-XXX
+Owner, version, model selection and approval; objective and non-goals; input/output schemas; system instructions; allowed tools and scope; prohibited actions; orchestration and termination; identity and data classification; error behavior; budget and retry; deterministic validation; independent evaluation goldens and forbidden trajectories; telemetry and rollback; evidence and approval references.

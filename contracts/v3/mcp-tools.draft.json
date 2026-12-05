@@ -1,0 +1,537 @@
+{
+  "tools": [
+    {
+      "name": "assess_change",
+      "description": "Proposed authenticated ATAP operation; never release authority",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Outcome request",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "3.0"
+          },
+          "app_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "spec_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "environment": {
+            "enum": [
+              "local",
+              "dev",
+              "qa",
+              "sit",
+              "uat",
+              "preprod"
+            ]
+          },
+          "objective": {
+            "enum": [
+              "assess_change",
+              "ensure_quality",
+              "maintain_quality"
+            ]
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "schema_version",
+          "app_id",
+          "source_revision",
+          "artifact_digest",
+          "spec_ref",
+          "environment",
+          "objective",
+          "idempotency_key"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Job status",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "ADMITTED",
+              "DISCOVER",
+              "OBLIGATIONS",
+              "PLAN",
+              "RESERVE",
+              "EXECUTE",
+              "VERIFY",
+              "REPLAN",
+              "WAIT_HUMAN",
+              "SUCCEEDED",
+              "BLOCKED",
+              "REVIEW",
+              "FAILED",
+              "CANCELLED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cleanup_pending": {
+            "type": "boolean"
+          },
+          "result_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "job_id",
+          "state",
+          "revision",
+          "cleanup_pending",
+          "result_ref"
+        ]
+      }
+    },
+    {
+      "name": "ensure_quality",
+      "description": "Proposed authenticated ATAP operation; never release authority",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Outcome request",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "schema_version": {
+            "const": "3.0"
+          },
+          "app_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "spec_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "environment": {
+            "enum": [
+              "local",
+              "dev",
+              "qa",
+              "sit",
+              "uat",
+              "preprod"
+            ]
+          },
+          "objective": {
+            "enum": [
+              "assess_change",
+              "ensure_quality",
+              "maintain_quality"
+            ]
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "schema_version",
+          "app_id",
+          "source_revision",
+          "artifact_digest",
+          "spec_ref",
+          "environment",
+          "objective",
+          "idempotency_key"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Job status",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "ADMITTED",
+              "DISCOVER",
+              "OBLIGATIONS",
+              "PLAN",
+              "RESERVE",
+              "EXECUTE",
+              "VERIFY",
+              "REPLAN",
+              "WAIT_HUMAN",
+              "SUCCEEDED",
+              "BLOCKED",
+              "REVIEW",
+              "FAILED",
+              "CANCELLED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cleanup_pending": {
+            "type": "boolean"
+          },
+          "result_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "job_id",
+          "state",
+          "revision",
+          "cleanup_pending",
+          "result_ref"
+        ]
+      }
+    },
+    {
+      "name": "get_quality_status",
+      "description": "Proposed authenticated ATAP operation; never release authority",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Job lookup",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Job status",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "ADMITTED",
+              "DISCOVER",
+              "OBLIGATIONS",
+              "PLAN",
+              "RESERVE",
+              "EXECUTE",
+              "VERIFY",
+              "REPLAN",
+              "WAIT_HUMAN",
+              "SUCCEEDED",
+              "BLOCKED",
+              "REVIEW",
+              "FAILED",
+              "CANCELLED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cleanup_pending": {
+            "type": "boolean"
+          },
+          "result_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "job_id",
+          "state",
+          "revision",
+          "cleanup_pending",
+          "result_ref"
+        ]
+      }
+    },
+    {
+      "name": "explain_residual_risk",
+      "description": "Proposed authenticated ATAP operation; never release authority",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Job lookup",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Quality assessment",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "assessment_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
+          "decision": {
+            "enum": [
+              "PASS",
+              "BLOCK",
+              "REVIEW"
+            ]
+          },
+          "assessment_complete": {
+            "type": "boolean"
+          },
+          "risk_level": {
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "CRITICAL",
+              "UNKNOWN"
+            ]
+          },
+          "requirements_coverage": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "mandatory": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "verified": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "mandatory",
+              "verified"
+            ]
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "severity": {
+                  "enum": [
+                    "LOW",
+                    "MEDIUM",
+                    "HIGH",
+                    "CRITICAL",
+                    "UNKNOWN"
+                  ]
+                },
+                "criterion_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence_ref": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "type",
+                "severity",
+                "criterion_id",
+                "evidence_ref"
+              ]
+            },
+            "minItems": 0
+          },
+          "next_action": {
+            "enum": [
+              "REMEDIATE_AND_RETEST",
+              "REQUEST_REVIEW",
+              "READY_FOR_EXISTING_GATE"
+            ]
+          },
+          "human_review_required": {
+            "type": "boolean"
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "assessment_id",
+          "artifact_digest",
+          "decision",
+          "assessment_complete",
+          "risk_level",
+          "requirements_coverage",
+          "findings",
+          "next_action",
+          "human_review_required",
+          "evidence_refs"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "decision": {
+                  "const": "PASS"
+                }
+              },
+              "required": [
+                "decision"
+              ]
+            },
+            "then": {
+              "properties": {
+                "assessment_complete": {
+                  "const": true
+                },
+                "evidence_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                },
+                "next_action": {
+                  "const": "READY_FOR_EXISTING_GATE"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "cancel_quality_job",
+      "description": "Proposed authenticated ATAP operation; never release authority",
+      "inputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Job lookup",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id"
+        ]
+      },
+      "outputSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "Job status",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "ADMITTED",
+              "DISCOVER",
+              "OBLIGATIONS",
+              "PLAN",
+              "RESERVE",
+              "EXECUTE",
+              "VERIFY",
+              "REPLAN",
+              "WAIT_HUMAN",
+              "SUCCEEDED",
+              "BLOCKED",
+              "REVIEW",
+              "FAILED",
+              "CANCELLED"
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cleanup_pending": {
+            "type": "boolean"
+          },
+          "result_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "job_id",
+          "state",
+          "revision",
+          "cleanup_pending",
+          "result_ref"
+        ]
+      }
+    }
+  ]
+}
