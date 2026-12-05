@@ -529,7 +529,7 @@ agentic-tap/
 └── requirements-dev.txt         # Offline validation dependency
 ```
 
-**Google-native implementation boundary:** `app/`, `pyproject.toml`, `agents-cli-manifest.yaml`, `uv.lock` and other runtime files will be introduced from the approved official Google Agents CLI prototype scaffold, not invented by ATAP. The scaffold is an engineering starting point, not production implementation. Terraform and deployment pipelines are added only after qualification and approval. Runtime testing skills are promoted from reviewed definitions in `specs/skills/`; development skills are separate. No existing source or requirement is discarded by this layout change.
+**Google-native implementation boundary:** The reviewed starter scaffold is now present under `app/`. See the [scaffold provenance and limitations](docs/architecture/google-scaffold.md). `app/`, `pyproject.toml`, `agents-cli-manifest.yaml`, `uv.lock` and other runtime files originate from the reviewed official Google Agents CLI prototype scaffold, not invented by ATAP. The scaffold is an engineering starting point, not production implementation. Terraform and deployment pipelines are added only after qualification and approval. Runtime testing skills are promoted from reviewed definitions in `specs/skills/`; development skills are separate. No existing source or requirement is discarded by this layout change.
 
 Read the [engineering guide](docs/delivery/engineering-start.md), [current specification index](specs/README.md), and [document precedence](docs/reviews/supersession.md). Earlier specifications remain retained for traceability; conflicting requirements require explicit owner resolution, not silent automated merging.
 
