@@ -1,6 +1,6 @@
 import sys,unittest,copy
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'reference-implementations/payments-microservice'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'examples/payments/reference'))
 from demo import prepare,run
 from evidence import verify,sign,consume,digest
 class ReferenceTests(unittest.TestCase):

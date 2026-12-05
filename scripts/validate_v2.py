@@ -7,7 +7,7 @@ from jsonschema import Draft202012Validator,FormatChecker
 from evidence_reference import check_receipts,check_decision
 r=Path(__file__).resolve().parents[1]
 def load(p):return json.loads((r/p).read_text())
-rows=list(csv.DictReader((r/'docs/06-assurance/traceability-v2.csv').open()))
+rows=list(csv.DictReader((r/'docs/assurance/traceability-v2.csv').open()))
 covered=set(); cases=set()
 for row in rows:
     covered.update(row['business_requirements'].split(';'));covered.update(row['product_requirements'].split(';'));cases.update(row['acceptance_tests'].split(';'))

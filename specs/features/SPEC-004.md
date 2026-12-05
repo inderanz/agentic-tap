@@ -11,7 +11,7 @@ Approved plan, suite revision, fixture, digest, target → test diff or signed r
 Generate diff in isolated workspace; no merge or expected result change without independent review. Execute only approved suite commands from trusted catalogue, not model text. Fixture synthetic/masked, short-lived. Broker authorises scoped job; sandbox resource/time/network caps. Existing CI sends signed result receipt.
 
 ## Acceptance and oracle
-AT-04, AT-05, AT-13, AT-17, AT-20 — see `docs/06-assurance/acceptance-tests.md` for Given/When/Then. Expected results must be authored/reviewed by independent domain or control owners, not inferred from the implementation under test. Reject raw shell, arbitrary target, prod, unapproved fixture or suite; teardown and retain evidence.
+AT-04, AT-05, AT-13, AT-17, AT-20 — see `docs/assurance/acceptance-tests.md` for Given/When/Then. Expected results must be authored/reviewed by independent domain or control owners, not inferred from the implementation under test. Reject raw shell, arbitrary target, prod, unapproved fixture or suite; teardown and retain evidence.
 
 ## NFR and evidence
 Apply PRD NFRs and SEC-01–12 as relevant. Record job/trace IDs, source/spec/policy and tool version, deterministic test receipts and reviewer references. No secrets or raw PII in outputs. Validate budgets and failure states.

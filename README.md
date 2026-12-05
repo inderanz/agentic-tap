@@ -38,7 +38,7 @@ The ambition is not simply to make testers more productive. It is to make dedica
 
 ATAP is designed to make that routine lifecycle a shared, outcome-driven platform capability. Powered by **Google Gemini Enterprise Agent Platform (GEAP)**, it combines agentic reasoning with existing deterministic testing frameworks and independent assurance. The strategic objective is to remove the dependency on dedicated routine testers in qualified engineering squads — without transferring their workload to developers or weakening banking controls.
 
-![Why ATAP — traditional tester-coordinated delivery versus ATAP-enabled delivery, independent assurance and measurable business outcomes](docs/11-architecture-diagrams/images/why-atap.png)
+![Why ATAP — traditional tester-coordinated delivery versus ATAP-enabled delivery, independent assurance and measurable business outcomes](docs/architecture/diagrams/images/why-atap.png)
 
 *Target operating model, not measured production results. An independently verified PASS satisfies only the applicable testing gate; existing bank release controls still apply. BLOCK prevents promotion; REVIEW requires an authorised decision and does not itself satisfy the gate.*
 
@@ -62,19 +62,19 @@ ATAP is designed to make that routine lifecycle a shared, outcome-driven platfor
 | **Faster actionable feedback** | Elapsed time from submitted change to verified outcome or actionable defect evidence. |
 | **Maintain or improve quality** | Critical defect detection, false-pass and escaped-defect rates, mandatory coverage and independent non-inferiority assessment. |
 
-**Quality is a hard constraint, not a trade-off for cost savings.** Benefits must be demonstrated through matched pilot comparisons before any staffing or scaling decision. The [illustrative ROI model](docs/01-business/human-tester-persona-and-roi.md) is a hypothesis, not a realised saving.
+**Quality is a hard constraint, not a trade-off for cost savings.** Benefits must be demonstrated through matched pilot comparisons before any staffing or scaling decision. The [illustrative ROI model](docs/business/human-tester-persona-and-roi.md) is a hypothesis, not a realised saving.
 
 ATAP does not replace Product Owner accountability, mandated independent specialist assurance or the bank's existing release authority. Developers remain accountable for application quality and technical decisions; they are not substitute manual testers. Applicable obligations must be assessed against [APRA CPS 234](https://www.apra.gov.au/standards/cps-234) (R02/R06) and [APRA CPS 230](https://www.apra.gov.au/standards/cps-230) (R01/R07); neither standard certifies the design.
 
 **Evidence and discovery:** [DORA test automation](https://dora.dev/capabilities/test-automation/) (BK03), the official [Tosca Execution API](https://docs.tricentis.com/tosca-2026.1/en-us/content/continuous_integration/execution_api_integration.htm) (T05), [Selenium page objects](https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/) (T06) and [Playwright best practices](https://playwright.dev/docs/best-practices) (T09) support the framework and industry context. Customer-specific sources are withheld; bank workflows, tool inventories and costs require internal validation. These references do not establish ATAP effectiveness.
 
-**Explore the design:** [Problem statement](docs/01-business/problem-statement.md) · [Current-state discovery](docs/02-as-is/current-state.md) · [Tester personas and ROI](docs/01-business/human-tester-persona-and-roi.md) · [Tester responsibility replacement matrix](docs/08-testing-role-replacement/responsibility-matrix.md) · [Independent benchmark protocol](benchmarks/README.md)
+**Explore the design:** [Problem statement](docs/business/problem-statement.md) · [Current-state discovery](docs/discovery/current-state.md) · [Tester personas and ROI](docs/business/human-tester-persona-and-roi.md) · [Tester responsibility replacement matrix](docs/product/tester-role-replacement/responsibility-matrix.md) · [Independent benchmark protocol](tests/eval/benchmarks/README.md)
 
 ## Target operating model and business impact
 
 **Can a bank eventually operate qualified engineering squads without dedicated routine testers?** That is the strategic objective of ATAP, subject to independent quality, safety and economic qualification.
 
-![Illustrative operating model: a traditional squad with embedded manual testers, automation testers and a test lead evolves into an AI-enabled squad consuming shared ATAP capabilities, supported by shared specialists and independent assurance](docs/11-architecture-diagrams/images/atap-operating-model.png)
+![Illustrative operating model: a traditional squad with embedded manual testers, automation testers and a test lead evolves into an AI-enabled squad consuming shared ATAP capabilities, supported by shared specialists and independent assurance](docs/architecture/diagrams/images/atap-operating-model.png)
 
 *Operating model illustration — role composition and icon counts are illustrative, not a customer staffing model, a headcount reduction target or an approved workforce plan. The improvement indicators are intended outcomes, not measured results.*
 
@@ -82,11 +82,11 @@ The Product Owner retains business accountability; the Business Analyst clarifie
 
 The shared platform makes testing capacity available across qualified squads without requiring each squad to operate its own testing function. The objective is lower **cost per accepted software change**, less routine human testing effort and faster actionable feedback, while maintaining or improving independently measured quality. These benefits must be established through matched human-versus-ATAP benchmarks, including developer effort, retained specialist effort, platform costs and escaped defects. Do not treat illustrative role counts as a financial saving or staffing commitment.
 
-See [tester responsibility mapping](docs/08-testing-role-replacement/responsibility-matrix.md), [ROI analysis](docs/01-business/human-tester-persona-and-roi.md) and [independent benchmark protocol](benchmarks/README.md).
+See [tester responsibility mapping](docs/product/tester-role-replacement/responsibility-matrix.md), [ROI analysis](docs/business/human-tester-persona-and-roi.md) and [independent benchmark protocol](tests/eval/benchmarks/README.md).
 
 ## Target architecture
 
-![ATAP target architecture: AI-SDLC clients, autonomous quality outcome service, control plane, Google Gemini Enterprise Agent Platform, adaptive quality intelligence, quality engineering capabilities, distributed execution, independent assurance, release authority and governed continuous improvement](docs/11-architecture-diagrams/images/atap-target-architecture.png)
+![ATAP target architecture: AI-SDLC clients, autonomous quality outcome service, control plane, Google Gemini Enterprise Agent Platform, adaptive quality intelligence, quality engineering capabilities, distributed execution, independent assurance, release authority and governed continuous improvement](docs/architecture/diagrams/images/atap-target-architecture.png)
 
 *Figure 1 — Logical target architecture, not a deployed topology. Layer 6 groups testing capabilities into four plain-language activities: understand and plan, prepare for execution, execute and discover, and investigate and assure. These are logical responsibilities, not a prescribed number of services or agents. Google-native and optional knowledge capabilities are adopted where relevant and qualified. Only a valid independent PASS may satisfy the applicable testing gate. BLOCK prevents promotion; REVIEW routes the case to its authorised owner. Existing bank change controls still apply.*
 
@@ -140,11 +140,11 @@ Existing bank release authorities retain deployment control.
 
 See [agent specifications](specs/agents/), [reusable skills](specs/skills/) and [independent evidence](specs/assurance/evidence-v3.md).
 
-**Design sources:** [Normative v0.3 architecture](docs/04-architecture/target-v3.md) · [Editable Mermaid diagram atlas](docs/11-architecture-diagrams/README.md) · [GEAP governance](docs/04-architecture/geap-native-governance.md) · [Sandbox trust boundaries](docs/04-architecture/sandbox-trust-boundaries.md) · [Australian deployment profile](docs/04-architecture/australian-deployment-profile.md)
+**Design sources:** [Normative v0.3 architecture](docs/architecture/target-v3.md) · [Editable Mermaid diagram atlas](docs/architecture/diagrams/README.md) · [GEAP governance](docs/architecture/geap-native-governance.md) · [Sandbox trust boundaries](docs/architecture/sandbox-trust-boundaries.md) · [Australian deployment profile](docs/architecture/australian-deployment-profile.md)
 
 ## How ATAP works
 
-![How ATAP works: developer and event entry points, autonomous quality engineering, grouped testing capabilities, execution fabric, independent assurance and learning](docs/11-architecture-diagrams/images/how-atap-works.png)
+![How ATAP works: developer and event entry points, autonomous quality engineering, grouped testing capabilities, execution fabric, independent assurance and learning](docs/architecture/diagrams/images/how-atap-works.png)
 
 *Figure 2 — One outcome service composes fifteen supporting catalogue capabilities. Risk and impact analysis in the picture is a cross-cutting planning activity, not an additional numbered service. The flow is the proposed target; only independently verified PASS can satisfy a testing gate, and deployment remains with the existing bank release authority.*
 
@@ -161,7 +161,7 @@ Consider a developer changing the daily transfer limit in a banking application 
 
 The proposed outcome interface exposes `assess_change`, `ensure_quality`, `get_quality_status` and `explain_residual_risk`. These are draft contracts, not deployed endpoints. A successful API call does not mean a successful test outcome. Durable job state and resource limits are enforced outside the model; conversation sessions are not the authoritative workflow store.
 
-See the [outcome-driven quality service](docs/03-product/outcome-driven-quality-service.md), [IDE integration](docs/04-architecture/ide-integration-v2.md) and [v3 service contracts](contracts/v3/README.md).
+See the [outcome-driven quality service](docs/product/outcome-driven-quality-service.md), [IDE integration](docs/architecture/ide-integration-v2.md) and [v3 service contracts](contracts/v3/README.md).
 
 ## Managed quality engineering capabilities
 
@@ -180,22 +180,22 @@ Developer / IDE coding agent / Git event
 
 | ID | Managed capability | Practical responsibility |
 | --- | --- | --- |
-| SVC-01 | [Specification assurance](docs/03-product/service-catalogue/specification-assurance.md) | Challenge ambiguous requirements and identify missing acceptance criteria. |
-| SVC-02 | [Test design](docs/03-product/service-catalogue/test-design.md) | Determine mandatory coverage, risk and test strategy. |
-| SVC-03 | [Test generation](docs/03-product/service-catalogue/test-generation.md) | Create or maintain reviewable framework-compatible test assets. |
-| SVC-04 | [Test data](docs/03-product/service-catalogue/test-data.md) | Request approved synthetic or masked fixtures with lifecycle controls. |
-| SVC-05 | [Test environments](docs/03-product/service-catalogue/test-environment.md) | Reserve and verify configured environments; release resources. |
-| SVC-06 | [Service virtualisation](docs/03-product/service-catalogue/service-virtualisation.md) | Simulate unavailable dependencies without pretending mocks prove real integration. |
-| SVC-07 | [Regression](docs/03-product/service-catalogue/regression.md) | Run impact-selected plus mandatory regression suites. |
-| SVC-08 | [Exploratory testing](docs/03-product/service-catalogue/exploratory-testing.md) | Explore approved UI/API paths and turn reproducible findings into regression assets. |
-| SVC-09 | [Performance testing](docs/03-product/service-catalogue/performance-testing.md) | Verify approved latency, throughput and capacity objectives. |
-| SVC-10 | [Resilience testing](docs/03-product/service-catalogue/resilience-testing.md) | Exercise controlled failures and recovery in authorised environments. |
-| SVC-11 | [Security testing](docs/03-product/service-catalogue/security-testing.md) | Coordinate approved scanners and specialist assurance, without replacing required independence. |
-| SVC-12 | [Defect management](docs/03-product/service-catalogue/defect-management.md) | Classify failures, provide evidence and verify remediation against a new artifact. |
-| SVC-13 | [Release assurance](docs/03-product/service-catalogue/release-assurance.md) | Evaluate independently verified evidence against deterministic promotion criteria. |
-| SVC-14 | [Continuous quality intelligence](docs/03-product/service-catalogue/continuous-quality-intelligence.md) | Maintain governed historical quality knowledge and candidate improvements. |
-| **SVC-15** | **[Autonomous quality engineering](docs/03-product/service-catalogue/autonomous-quality-engineering.md)** | **Own the outcome end to end; compose appropriate supporting capabilities.** |
-| SVC-16 | [AI and agent assurance](docs/03-product/service-catalogue/ai-agent-assurance.md) | Assess grounding, tool use, safety, trajectories and behavioural regressions. |
+| SVC-01 | [Specification assurance](docs/product/service-catalogue/specification-assurance.md) | Challenge ambiguous requirements and identify missing acceptance criteria. |
+| SVC-02 | [Test design](docs/product/service-catalogue/test-design.md) | Determine mandatory coverage, risk and test strategy. |
+| SVC-03 | [Test generation](docs/product/service-catalogue/test-generation.md) | Create or maintain reviewable framework-compatible test assets. |
+| SVC-04 | [Test data](docs/product/service-catalogue/test-data.md) | Request approved synthetic or masked fixtures with lifecycle controls. |
+| SVC-05 | [Test environments](docs/product/service-catalogue/test-environment.md) | Reserve and verify configured environments; release resources. |
+| SVC-06 | [Service virtualisation](docs/product/service-catalogue/service-virtualisation.md) | Simulate unavailable dependencies without pretending mocks prove real integration. |
+| SVC-07 | [Regression](docs/product/service-catalogue/regression.md) | Run impact-selected plus mandatory regression suites. |
+| SVC-08 | [Exploratory testing](docs/product/service-catalogue/exploratory-testing.md) | Explore approved UI/API paths and turn reproducible findings into regression assets. |
+| SVC-09 | [Performance testing](docs/product/service-catalogue/performance-testing.md) | Verify approved latency, throughput and capacity objectives. |
+| SVC-10 | [Resilience testing](docs/product/service-catalogue/resilience-testing.md) | Exercise controlled failures and recovery in authorised environments. |
+| SVC-11 | [Security testing](docs/product/service-catalogue/security-testing.md) | Coordinate approved scanners and specialist assurance, without replacing required independence. |
+| SVC-12 | [Defect management](docs/product/service-catalogue/defect-management.md) | Classify failures, provide evidence and verify remediation against a new artifact. |
+| SVC-13 | [Release assurance](docs/product/service-catalogue/release-assurance.md) | Evaluate independently verified evidence against deterministic promotion criteria. |
+| SVC-14 | [Continuous quality intelligence](docs/product/service-catalogue/continuous-quality-intelligence.md) | Maintain governed historical quality knowledge and candidate improvements. |
+| **SVC-15** | **[Autonomous quality engineering](docs/product/service-catalogue/autonomous-quality-engineering.md)** | **Own the outcome end to end; compose appropriate supporting capabilities.** |
+| SVC-16 | [AI and agent assurance](docs/product/service-catalogue/ai-agent-assurance.md) | Assess grounding, tool use, safety, trajectories and behavioural regressions. |
 
 ### Example: a payment-limit change
 
@@ -211,7 +211,7 @@ The coding agent submits a versioned specification and artifact reference. ATAP 
 | Tool / adapter | Playwright runner, Tosca Execution API | Perform authorised deterministic execution and return actual results. |
 | Independent verifier | Evidence and policy engine | Verify authenticity, coverage and decision validity outside model reasoning. |
 
-The service catalogue is a draft domain design, not a claim of a vendor-supplied turnkey platform. Deployment boundaries follow isolation, scaling, resilience and security needs; do not implement 16 microservices simply because there are 16 capability IDs. Native GEAP provides agent infrastructure and evaluation; ATAP supplies testing-domain orchestration, integrations and independent quality decisions. See [service catalogue](docs/03-product/service-catalogue/README.md), [outcome service](docs/03-product/outcome-driven-quality-service.md), [skills](specs/skills/), [v3 contracts](contracts/v3/README.md) and [AI assurance](specs/ai-agent-assurance/).
+The service catalogue is a draft domain design, not a claim of a vendor-supplied turnkey platform. Deployment boundaries follow isolation, scaling, resilience and security needs; do not implement 16 microservices simply because there are 16 capability IDs. Native GEAP provides agent infrastructure and evaluation; ATAP supplies testing-domain orchestration, integrations and independent quality decisions. See [service catalogue](docs/product/service-catalogue/README.md), [outcome service](docs/product/outcome-driven-quality-service.md), [skills](specs/skills/), [v3 contracts](contracts/v3/README.md) and [AI assurance](specs/ai-agent-assurance/).
 
 ## Google-native platform design
 
@@ -236,11 +236,11 @@ GEAP is the primary agent platform, not a replacement for every enterprise engin
 
 The design does not claim that every Google feature is GA, available in Melbourne or approved by a bank. Preview dependencies remain optional unless explicitly approved. Verify model processing location, residency, private connectivity, access controls, launch stages, quotas and pinned SDK versions before deploying.
 
-**References:** [Official Google Agent Platform documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform) · [Repository source register](docs/00-evidence/sources-v3.md) · [Native capability qualification](docs/04-architecture/geap-native-governance.md) · [FDE qualification plan](docs/07-delivery/v3-implementation-and-qualification.md)
+**References:** [Official Google Agent Platform documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform) · [Repository source register](docs/references/sources-v3.md) · [Native capability qualification](docs/architecture/geap-native-governance.md) · [FDE qualification plan](docs/delivery/v3-implementation-and-qualification.md)
 
 ## Enterprise context and quality knowledge
 
-**Native-first, not native-only or all-at-once.** Use the preferred Google capability where approved; retain a minimal regional substitute and documented migration path when availability or controls are missing. See the [native-first adoption specification](docs/04-architecture/native-first-adoption.md) and proposed [ADR-015](docs/04-architecture/adrs/ADR-015.md).
+**Native-first, not native-only or all-at-once.** Use the preferred Google capability where approved; retain a minimal regional substitute and documented migration path when availability or controls are missing. See the [native-first adoption specification](docs/architecture/native-first-adoption.md) and proposed [ADR-015](docs/architecture/decisions/ADR-015.md).
 
 **Design principle: from document retrieval to governed enterprise context engineering.** ATAP needs to understand the application estate, approved business semantics, dependencies, test obligations and the provenance of each assertion. Vector retrieval alone is not sufficient for determining mandatory regression coverage or the meaning of a financial result.
 
@@ -320,7 +320,7 @@ The agent resolves the application and immutable change, obtains relevant defini
 - Knowledge Studio is documented as **Preview** in Knowledge Catalog release notes (K13). Treat enrichment, self-learning, APIs, connectors, supported regions and controls as separate qualification items. Use reviewed Git-curated context and deterministic ingestion in the interim. No production dependency on Preview without explicit approval.
 - Check Melbourne deployment and model processing separately. GEAP's region list does not establish availability of every context, retrieval, memory or evaluation feature; do not route bank data globally as a silent fallback (K10). Validate IAM, encryption, private connectivity and trace storage as part of deployment qualification.
 
-**Specification status:** Proposed design amendment aligned with [ADR-015](docs/04-architecture/adrs/ADR-015.md), [quality ontology](docs/04-architecture/quality-intelligence/ontology.md) and [target architecture](docs/04-architecture/target-v3.md). Approval and practical qualification remain outstanding.
+**Specification status:** Proposed design amendment aligned with [ADR-015](docs/architecture/decisions/ADR-015.md), [quality ontology](docs/architecture/quality-intelligence/ontology.md) and [target architecture](docs/architecture/target-v3.md). Approval and practical qualification remain outstanding.
 
 ### Native capability adoption and migration
 
@@ -349,7 +349,7 @@ flowchart LR
   C -->|Stable| N
 ```
 
-GA is a review trigger, not an automatic migration. Rebuild indexes from approved sources; preserve identity, evidence and rollback. The [full selection and migration matrix](docs/04-architecture/native-first-adoption.md) defines qualification and conformance requirements. Avoid parallel providers except during a bounded migration or explicit benchmark.
+GA is a review trigger, not an automatic migration. Rebuild indexes from approved sources; preserve identity, evidence and rollback. The [full selection and migration matrix](docs/architecture/native-first-adoption.md) defines qualification and conformance requirements. Avoid parallel providers except during a bounded migration or explicit benchmark.
 
 ## Governed learning and continuous improvement
 
@@ -408,7 +408,7 @@ Use an independently maintained benchmark with frozen holdouts, seeded critical 
 
 **Before higher-autonomy approval:** demonstrate context-set access controls and regional processing, known-path graph traversal, stale/missing edge handling, conflicting source resolution, no cross-tenant retrieval, poisoned knowledge rejection, candidate-vs-baseline evaluation, owner approval, immutable version promotion and rollback. Measure human review overhead to ensure developer involvement does not simply transfer the tester workload.
 
-See [governed improvement loop](docs/04-architecture/learning-flywheel/design.md), [benchmarks](benchmarks/README.md) and [independent oracles](specs/independent-oracles/). The richer Knowledge Studio integration is a conditional native capability governed by proposed ADR-015 and practical qualification; it is not implemented by the local payments demonstration.
+See [governed improvement loop](docs/architecture/learning-flywheel/design.md), [benchmarks](tests/eval/benchmarks/README.md) and [independent oracles](specs/independent-oracles/). The richer Knowledge Studio integration is a conditional native capability governed by proposed ADR-015 and practical qualification; it is not implemented by the local payments demonstration.
 
 ## Spec-driven development
 
@@ -502,67 +502,49 @@ ATAP is designed as one reusable product core with independently isolated bank d
 
 Draft reference-bank and a leading AU Bank profiles are supplied; they are not actual production configurations or approved bank deployments. Application testability and adapter conformance determine eligibility for higher autonomy. Separate customer keys, trust roots, data and deployments are required; there is no automatic cross-bank data sharing.
 
-See [multi-bank product strategy](docs/03-product/multi-bank-product-strategy.md), [bank packs](bank-packs/README.md), [application testability model](docs/03-product/application-testability-model.md) and [adapter SDK](adapter-sdk/README.md).
+See [multi-bank product strategy](docs/product/multi-bank-product-strategy.md), [bank packs](config/profiles/README.md), [application testability model](docs/product/application-testability-model.md) and [adapter SDK](docs/architecture/component-design/adapter-sdk/README.md).
 
 ## Repository structure
 
 ```text
 agentic-tap/
-├── README.md                      # Product and architecture entry point
-├── AGENTS.md                      # Instructions for AI coding agents
-├── CONTRIBUTING.md                # Review and contribution rules
-├── CHANGELOG.md                   # Specification evolution
-├── .github/                       # PR / ownership governance templates
+├── README.md / AGENTS.md / CONTRIBUTING.md
 ├── docs/
-│   ├── 00-critique/               # Independent reviews, remediation, precedence
-│   ├── 00-evidence/               # Public sources and discovery workbook
-│   ├── 01-business/               # Problem, requirements, tester personas, ROI
-│   ├── 02-as-is/                  # Current-state Agile, tooling and promotion
-│   ├── 03-product/                # Product requirements, outcomes, service catalogue
-│   ├── 04-architecture/           # Target design, GEAP, deployment and ADRs
-│   ├── 05-governance/             # Security, risk, regulation and autonomy
-│   ├── 06-assurance/              # Acceptance, traceability and validation
-│   ├── 07-delivery/               # FDE plan, migration and operations
-│   ├── 08-testing-role-replacement/ # Task-by-task responsibility matrix
-│   └── 11-architecture-diagrams/ # Editable diagrams and README image
-├── specs/                         # Constitution and feature-level specifications
-│   ├── agents/                    # Agent responsibilities
-│   ├── features/                  # 34 feature specs across consolidated baseline
-│   ├── skills/                    # Reusable testing skill definitions
-│   ├── domain-packs/              # Banking domain expertise
-│   ├── assurance/                 # Independent evidence and assurance
-│   ├── independent-oracles/        # Protected expected behavior
-│   ├── ai-agent-assurance/         # Probabilistic application testing
-│   ├── tenancy/                   # Tenant lifecycle requirements
-│   └── templates/                 # Spec-first delivery templates
-├── contracts/                     # Versioned JSON Schemas, MCP, events, OpenAPI
-├── product-core/                  # Logical reusable product module boundaries
-├── bank-packs/                    # Draft isolated bank configuration profiles
-├── adapter-sdk/                   # Adapter interface and qualification design
-├── implementation/                # Planned production component workstreams
-├── infrastructure/                # Planned deployment and infrastructure work
-├── reference-implementations/     # Executable local payments; legacy and AI plans
-├── examples/                      # Illustrative use cases and payloads
-├── benchmarks/                    # Independent evaluation protocols
-├── tests/                         # Local reference tests and negative checks
-├── scripts/                       # Repository and specification validators
-└── requirements-dev.txt           # Local validation dependencies
+│   ├── business/                # Business case, requirements, tester personas and ROI
+│   ├── discovery/               # Current-state hypotheses and tooling inventory
+│   ├── product/                 # Product outcomes, service catalogue and role replacement
+│   ├── architecture/            # Target design, decisions, diagrams and component design notes
+│   ├── governance/              # Security, risk and autonomy controls
+│   ├── assurance/               # Acceptance, traceability and validation records
+│   ├── delivery/                # Qualification, migration and operations
+│   ├── references/              # Knowledge-source register and discovery workbook
+│   └── reviews/                 # Earlier reviews and precedence record
+├── specs/                       # Constitution, features, agents, skills, domains and assurance
+├── contracts/                   # Versioned machine-readable and protocol contracts
+├── config/profiles/             # Draft, isolated bank configuration and schemas
+├── deployment/                  # Deployment design; no live resources
+├── examples/                    # Synthetic payments reference and other example plans
+├── tests/                       # Existing offline tests and evaluation protocols
+├── scripts/                     # Specification validators
+└── requirements-dev.txt         # Offline validation dependency
 ```
 
-`product-core/`, `implementation/` and `infrastructure/` primarily define boundaries and planned implementation work, not a completed production codebase. Prior design documents are retained for traceability in the current snapshot; the v0.3 specifications take precedence over conflicting earlier material. See [document precedence](docs/00-critique/supersession.md) and [consolidation index](docs/00-critique/consolidation-index.md).
+**Google-native implementation boundary:** `app/`, `pyproject.toml`, `agents-cli-manifest.yaml`, `uv.lock` and other runtime files will be introduced from the approved official Google Agents CLI prototype scaffold, not invented by ATAP. The scaffold is an engineering starting point, not production implementation. Terraform and deployment pipelines are added only after qualification and approval. Runtime testing skills are promoted from reviewed definitions in `specs/skills/`; development skills are separate. No existing source or requirement is discarded by this layout change.
+
+Read the [engineering guide](docs/delivery/engineering-start.md), [current specification index](specs/README.md), and [document precedence](docs/reviews/supersession.md). Earlier specifications remain retained for traceability; conflicting requirements require explicit owner resolution, not silent automated merging.
 
 ## Start here
 
 | Order | Document | Primary audience |
 | --- | --- | --- |
-| 1 | [Business problem](docs/01-business/problem-statement.md) and [human tester personas / ROI](docs/01-business/human-tester-persona-and-roi.md) | Sponsor / BA |
-| 2 | [AS-IS](docs/02-as-is/current-state.md) and [discovery workbook](docs/00-evidence/discovery-workbook.md) | BA / bank SMEs |
-| 3 | [Responsibility matrix](docs/08-testing-role-replacement/responsibility-matrix.md) and [quality outcome service](docs/03-product/outcome-driven-quality-service.md) | Product Owner / QE lead |
-| 4 | [Target v0.3](docs/04-architecture/target-v3.md) and [multi-bank strategy](docs/03-product/multi-bank-product-strategy.md) | Enterprise Architect |
-| 5 | [GEAP governance](docs/04-architecture/geap-native-governance.md) and [Australian deployment](docs/04-architecture/australian-deployment-profile.md) | Google FDE / security architect |
+| 1 | [Business problem](docs/business/problem-statement.md) and [human tester personas / ROI](docs/business/human-tester-persona-and-roi.md) | Sponsor / BA |
+| 2 | [AS-IS](docs/discovery/current-state.md) and [discovery workbook](docs/references/discovery-workbook.md) | BA / bank SMEs |
+| 3 | [Responsibility matrix](docs/product/tester-role-replacement/responsibility-matrix.md) and [quality outcome service](docs/product/outcome-driven-quality-service.md) | Product Owner / QE lead |
+| 4 | [Target v0.3](docs/architecture/target-v3.md) and [multi-bank strategy](docs/product/multi-bank-product-strategy.md) | Enterprise Architect |
+| 5 | [GEAP governance](docs/architecture/geap-native-governance.md) and [Australian deployment](docs/architecture/australian-deployment-profile.md) | Google FDE / security architect |
 | 6 | [Constitution](specs/constitution.md), [features](specs/features/README.md) and [contracts](contracts/v3/README.md) | Engineering team |
-| 7 | [Independent evidence](specs/assurance/evidence-v3.md) and [benchmarks](benchmarks/README.md) | Assurance / risk |
-| 8 | [FDE implementation and qualification](docs/07-delivery/v3-implementation-and-qualification.md) | Delivery team |
+| 7 | [Independent evidence](specs/assurance/evidence-v3.md) and [benchmarks](tests/eval/benchmarks/README.md) | Assurance / risk |
+| 8 | [FDE implementation and qualification](docs/delivery/v3-implementation-and-qualification.md) | Delivery team |
 
 ## Run the local reference implementation
 
@@ -582,9 +564,9 @@ python -m unittest discover -s tests -p 'test_v3*.py' -v
 Run the deterministic synthetic payments example:
 
 ```bash
-python reference-implementations/payments-microservice/demo.py --mode good
-python reference-implementations/payments-microservice/demo.py --mode duplicate
-python reference-implementations/payments-microservice/demo.py --mode limit
+python examples/payments/reference/demo.py --mode good
+python examples/payments/reference/demo.py --mode duplicate
+python examples/payments/reference/demo.py --mode limit
 ```
 
 | Mode | Expected outcome |
@@ -595,7 +577,7 @@ python reference-implementations/payments-microservice/demo.py --mode limit
 
 The baseline validation record reports three successful specification validators, three executed synthetic outcomes and 17 local tests, including evidence integrity negatives. The local example uses ephemeral HMAC-based integrity checks, not production runner attestation or a live GEAP deployment. No cloud project, bank account or vendor licence is required for these offline checks.
 
-See [reference implementation](reference-implementations/payments-microservice/README.md) and [validation record](docs/06-assurance/validation-v3.md).
+See [reference implementation](examples/payments/reference/README.md) and [validation record](docs/assurance/validation-v3.md).
 
 ## Roadmap and success measures
 
@@ -612,9 +594,9 @@ See [reference implementation](reference-implementations/payments-microservice/R
 
 Track **cost per accepted change**, critical defect detection, false-pass and escaped-defect rates, mandatory coverage, time to actionable feedback, autonomous completion, developer intervention minutes and retained assurance effort. Count blocked runs and platform/rework costs in the economics; do not equate released capacity with cash savings.
 
-The [human tester and ROI analysis](docs/01-business/human-tester-persona-and-roi.md) includes an illustrative AUD scenario ($1,700 to $830 per accepted change, about 51% lower cost), not a measured saving or a workforce reduction commitment. Independent benchmark results and approved application readiness must precede removal of routine tester capacity.
+The [human tester and ROI analysis](docs/business/human-tester-persona-and-roi.md) includes an illustrative AUD scenario ($1,700 to $830 per accepted change, about 51% lower cost), not a measured saving or a workforce reduction commitment. Independent benchmark results and approved application readiness must precede removal of routine tester capacity.
 
-See [delivery and qualification](docs/07-delivery/v3-implementation-and-qualification.md), [benchmarks](benchmarks/README.md) and [autonomy controls](docs/05-governance/autonomy-controls.md).
+See [delivery and qualification](docs/delivery/v3-implementation-and-qualification.md), [benchmarks](tests/eval/benchmarks/README.md) and [autonomy controls](docs/governance/autonomy-controls.md).
 
 ## Governance and contribution
 
@@ -639,7 +621,7 @@ See [delivery and qualification](docs/07-delivery/v3-implementation-and-qualific
 | U | User/stakeholder brief | Validate commercial scope and permissions; not independently verified public fact. |
 | P | ATAP proposed design or target | Trace to approved requirements, ADRs and acceptance criteria; do not cite Google as if it offers the complete ATAP product. |
 
-See the existing [claim ledger](docs/00-evidence/claims.md), [discovery workbook](docs/00-evidence/discovery-workbook.md), [original source register](docs/00-evidence/sources.md) and [v0.3 source refresh](docs/00-evidence/sources-v3.md). These are the underlying repository evidence records. The README collates them without silently changing their original dates or classifications.
+See the existing [claim ledger](docs/references/claims.md), [discovery workbook](docs/references/discovery-workbook.md), [original source register](docs/references/sources.md) and [v0.3 source refresh](docs/references/sources-v3.md). These are the underlying repository evidence records. The README collates them without silently changing their original dates or classifications.
 
 ### Claim-to-source navigation
 
@@ -673,7 +655,7 @@ See the existing [claim ledger](docs/00-evidence/claims.md), [discovery workbook
 
 ## Complete knowledge-source register
 
-Additional official sources for the native-first refinement (NF01–NF08) and exact constraints are recorded in the [adoption matrix](docs/04-architecture/native-first-adoption.md#official-sources-rechecked-2026-12-05). These were rechecked for this amendment; the inherited bibliography is retained below.
+Additional official sources for the native-first refinement (NF01–NF08) and exact constraints are recorded in the [adoption matrix](docs/architecture/native-first-adoption.md#official-sources-rechecked-2026-12-05). These were rechecked for this amendment; the inherited bibliography is retained below.
 
 This register preserves **all 95 existing reference IDs** from the two source registers, the five earlier supplementary references (X01–X05), and **18 new knowledge/learning reference IDs (K01–K18)**. The earlier register contained 91 distinct URLs; some new IDs point to previously cited sources. The same official document may retain multiple IDs to preserve traceability. The non-routable example MCP URL is intentionally excluded from the bibliography; it is a placeholder, not a source. All explicit external reference URLs found in the supplied v0.3 standalone snapshot are represented here. This is link inventory coverage, not a claim that every sentence in the repository has been independently fact-checked.
 

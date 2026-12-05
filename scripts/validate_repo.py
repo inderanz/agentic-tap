@@ -3,7 +3,18 @@
 import csv, json, re, sys
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
-rows=list(csv.DictReader((root/'docs/06-assurance/traceability.csv').open()))
+# Validate ATAP specification assets, not generated/dependency/IDE files.
+validation_roots = ('docs','specs','contracts','config','examples','deployment','tests/eval/benchmarks','scripts')
+def baseline_files(pattern):
+    for path in root.glob(pattern):
+        if path.is_file(): yield path
+    for name in validation_roots:
+        for path in (root/name).rglob(pattern):
+            if path.is_file() and not any(part in {'.venv','__pycache__','.git'} for part in path.relative_to(root).parts):
+                yield path
+
+
+rows=list(csv.DictReader((root/'docs/assurance/traceability.csv').open()))
 expected={f'BR-{i:02}' for i in range(1,11)} | {f'FR-{i:02}' for i in range(1,14)} | {f'NFR-{i:02}' for i in range(1,9)}
 covered=set(); tests=set(); errors=[]
 for row in rows:
@@ -12,10 +23,10 @@ for row in rows:
     if row['status']!='draft-not-executed' or row['evidence_ref']: errors.append('unexpected evidence claim in inception baseline')
 if covered!=expected: errors.append(f'requirement coverage mismatch: missing {expected-covered}, extra {covered-expected}')
 if tests!={f'AT-{i:02}' for i in range(1,21)}: errors.append('acceptance coverage mismatch')
-for p in root.rglob('*.json'):
+for p in baseline_files('*.json'):
     try: json.loads(p.read_text())
     except Exception as e: errors.append(f'{p}: {e}')
-for p in root.rglob('*.md'):
+for p in baseline_files('*.md'):
     for target in re.findall(r'\[[^\]]+\]\(([^)]+)\)',p.read_text()):
         if '://' in target or target.startswith('#'): continue
         if not (p.parent/target.split('#')[0]).exists(): errors.append(f'{p.relative_to(root)} broken link {target}')

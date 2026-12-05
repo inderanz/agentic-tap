@@ -11,7 +11,7 @@ Spec immutable revision, diff, mandatory catalogue and policy → structured gap
 Read exact Git revision and approval record; check criteria, expected results and dependencies. Missing oracle requires review. Compute risk floor and mandatory suite deterministically; agent adds cases, never removes mandatory cases. Independent critic flags weak/missing negative cases. Plan includes criteria IDs, test layer, existing test ID or proposed test, fixture and reason.
 
 ## Acceptance and oracle
-AT-02, AT-03, AT-17 — see `docs/06-assurance/acceptance-tests.md` for Given/When/Then. Expected results must be authored/reviewed by independent domain or control owners, not inferred from the implementation under test. Missing spec or mandatory case blocks plan; conflicting business rules require PO resolution.
+AT-02, AT-03, AT-17 — see `docs/assurance/acceptance-tests.md` for Given/When/Then. Expected results must be authored/reviewed by independent domain or control owners, not inferred from the implementation under test. Missing spec or mandatory case blocks plan; conflicting business rules require PO resolution.
 
 ## NFR and evidence
 Apply PRD NFRs and SEC-01–12 as relevant. Record job/trace IDs, source/spec/policy and tool version, deterministic test receipts and reviewer references. No secrets or raw PII in outputs. Validate budgets and failure states.
