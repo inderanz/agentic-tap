@@ -32,49 +32,43 @@ The ambition is not simply to make testers more productive. It is to make dedica
 
 ## Why ATAP?
 
-```mermaid
-flowchart LR
-  subgraph TODAY["Today: human-coordinated testing"]
-    direction TB
-    A[BA and PO] --> B[Developer]
-    B --> C[Dedicated tester]
-    C --> D[Design tests and arrange data]
-    D --> E[Run Tosca, Selenium or Playwright]
-    E --> F[Investigate and prepare evidence]
-    F -->|Defect| B
-  end
-  subgraph FUTURE["Target: outcome-driven quality engineering"]
-    direction TB
-    G[Developer and coding agent] --> H[ATAP quality outcome]
-    H --> I[Plan, prepare, execute and investigate]
-    I --> J[Independent assurance]
-    J -->|Technical exception| G
-    J --> K[Existing release authority]
-  end
-  classDef core fill:#e8f1ff,stroke:#3978c5,color:#17345b
-  class H,I core
-```
+### Transform the economics of enterprise software quality
 
-*Target operating model: ATAP absorbs routine coordination, not business ownership or independent assurance. Human technical exceptions return to the developer.*
+**AI-native development needs an equally AI-native quality engineering model.** Increasing coding capacity alone does not remove the work required to interpret specifications, determine testing obligations, prepare data, execute tests, investigate defects and establish release readiness.
 
-A typical enterprise testing lifecycle involves multiple human handoffs: interpreting requirements, selecting test coverage, writing and maintaining automation, coordinating test data and environments, investigating failures, preparing evidence and assessing release readiness. Existing test frameworks automate execution but do not, by themselves, assume responsibility for the overall quality outcome.
+ATAP is designed to make that routine lifecycle a shared, outcome-driven platform capability. Powered by **Google Gemini Enterprise Agent Platform (GEAP)**, it combines agentic reasoning with existing deterministic testing frameworks and independent assurance. The strategic objective is to remove the dependency on dedicated routine testers in qualified engineering squads — without transferring their workload to developers or weakening banking controls.
 
-ATAP is designed to orchestrate that complete routine lifecycle, including existing automation investments, through policy-bound autonomous agents and independently verifiable execution.
+![Why ATAP — traditional tester-coordinated delivery versus ATAP-enabled delivery, independent assurance and measurable business outcomes](docs/11-architecture-diagrams/images/why-atap.png)
 
-| Traditional delivery model | ATAP target operating model |
+*Target operating model, not measured production results. An independently verified PASS satisfies only the applicable testing gate; existing bank release controls still apply. BLOCK prevents promotion; REVIEW requires an authorised decision and does not itself satisfy the gate.*
+
+### What changes for the enterprise?
+
+| Dimension | Traditional delivery | ATAP target outcome |
+| --- | --- | --- |
+| Operating model | Routine testing is coordinated by dedicated people across squads. | Shared autonomous quality engineering; human intervention by exception. |
+| Developer experience | Engineers hand off changes, wait for results and coordinate rework. | Developers, coding agents and CI/CD request a quality outcome through common interfaces. |
+| Testing investment | Existing suites require ongoing coordination and maintenance. | Reuse Tosca, Selenium, Playwright and other qualified runners; maintain reviewable test assets. |
+| Institutional knowledge | Specifications, defects and test knowledge are fragmented across tools and people. | Governed, reusable context, skills and testing assets; improvements are evaluated and approved. |
+| Assurance | Evidence is assembled across workflows and tools. | Independently verified evidence, protected business rules and deterministic decisions. |
+| Economics | Testing capacity and coordination effort can grow with delivery demand. | Scale eligible quality outcomes within approved budgets and measure the total cost per accepted change. |
+
+### What success looks like
+
+| Outcome | How we will measure it |
 | --- | --- |
-| Testers manually coordinate testing activities across a sprint | ATAP automatically determines and coordinates testing obligations from change events and requests |
-| Tosca, Selenium and Playwright assets require ongoing human operation and maintenance | Agents propose and maintain reviewable assets; qualified adapters execute existing deterministic tools |
-| Developers and testers arrange test data and environments | Managed services request approved data, resource leases and dependency simulations |
-| Testers investigate failed runs and prepare reports | Agents classify failures, propose remediation and assemble verified evidence |
-| Release readiness depends on fragmented reports and manual coordination | Independent policy evaluates complete evidence and returns PASS, BLOCK or REVIEW |
-| Quality engineering capacity grows with delivery demand | Shared platform capacity scales with consumption, within budgets and approved autonomy limits |
+| **Lower cost per accepted change** | Fully loaded human effort, model and runner costs, platform operations, rework and retained assurance. |
+| **Less routine testing effort** | Autonomous completion rate, tester hours and developer intervention minutes; no hidden workload transfer. |
+| **Faster actionable feedback** | Elapsed time from submitted change to verified outcome or actionable defect evidence. |
+| **Maintain or improve quality** | Critical defect detection, false-pass and escaped-defect rates, mandatory coverage and independent non-inferiority assessment. |
 
-ATAP does not replace the Product Owner's business accountability, independent specialist assurance, or the bank's existing release authority. Australian information-security and operational-risk obligations must be assessed against [CPS 234](https://www.apra.gov.au/standards/cps-234) (R02/R06) and [CPS 230](https://www.apra.gov.au/standards/cps-230) (R01/R07); neither standard certifies this design. Developers are the default human-in-the-loop for technical decisions and code/test reviews, not substitute manual testers.
+**Quality is a hard constraint, not a trade-off for cost savings.** Benefits must be demonstrated through matched pilot comparisons before any staffing or scaling decision. The [illustrative ROI model](docs/01-business/human-tester-persona-and-roi.md) is a hypothesis, not a realised saving.
 
-**Evidence:** Historical a leading AU Bank engineering accounts [Customer-specific source withheld] and [Customer-specific source withheld], reported payments-tool use [Customer-specific source withheld], [DORA test automation](https://dora.dev/capabilities/test-automation/) (BK03), and the official [Tosca Execution API](https://docs.tricentis.com/tosca-2026.1/en-us/content/continuous_integration/execution_api_integration.htm) (T05), [Selenium page objects](https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/) (T06) and [Playwright best practices](https://playwright.dev/docs/best-practices) (T09). These support historical and framework context, not a verified current bank-wide estate or ATAP effectiveness.
+ATAP does not replace Product Owner accountability, mandated independent specialist assurance or the bank's existing release authority. Developers remain accountable for application quality and technical decisions; they are not substitute manual testers. Applicable obligations must be assessed against [APRA CPS 234](https://www.apra.gov.au/standards/cps-234) (R02/R06) and [APRA CPS 230](https://www.apra.gov.au/standards/cps-230) (R01/R07); neither standard certifies the design.
 
-**Business context:** [Problem statement](docs/01-business/problem-statement.md) · [Current-state banking workflow](docs/02-as-is/current-state.md) · [Human tester personas, Tosca/Selenium/Playwright and ROI](docs/01-business/human-tester-persona-and-roi.md) · [Tester responsibility replacement matrix](docs/08-testing-role-replacement/responsibility-matrix.md)
+**Evidence and discovery:** [DORA test automation](https://dora.dev/capabilities/test-automation/) (BK03), the official [Tosca Execution API](https://docs.tricentis.com/tosca-2026.1/en-us/content/continuous_integration/execution_api_integration.htm) (T05), [Selenium page objects](https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/) (T06) and [Playwright best practices](https://playwright.dev/docs/best-practices) (T09) support the framework and industry context. Customer-specific sources are withheld; bank workflows, tool inventories and costs require internal validation. These references do not establish ATAP effectiveness.
+
+**Explore the design:** [Problem statement](docs/01-business/problem-statement.md) · [Current-state discovery](docs/02-as-is/current-state.md) · [Tester personas and ROI](docs/01-business/human-tester-persona-and-roi.md) · [Tester responsibility replacement matrix](docs/08-testing-role-replacement/responsibility-matrix.md) · [Independent benchmark protocol](benchmarks/README.md)
 
 ## Target operating model and business impact
 
