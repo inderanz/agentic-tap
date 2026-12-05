@@ -11,7 +11,7 @@ Verified failure artifacts and approved plan → diagnosis, confidence/unknown a
 Classify product/test/environment/unknown with evidence references. Recheck only for explicit authorised reason and max two targeted retries, with same immutable scope; different code/fixture requires new job. Do not weaken assertions or delete failures. Flaky result requires review per policy.
 
 ## Acceptance and oracle
-AT-07, AT-15, AT-17 — see `docs/06-assurance/acceptance-tests.md` for Given/When/Then. Expected results must be authored/reviewed by independent domain or control owners, not inferred from the implementation under test. Unknown stays unknown; retry pass does not erase initial failure; cancelled job cannot be restarted.
+AT-07, AT-15, AT-17 — see `docs/assurance/acceptance-tests.md` for Given/When/Then. Expected results must be authored/reviewed by independent domain or control owners, not inferred from the implementation under test. Unknown stays unknown; retry pass does not erase initial failure; cancelled job cannot be restarted.
 
 ## NFR and evidence
 Apply PRD NFRs and SEC-01–12 as relevant. Record job/trace IDs, source/spec/policy and tool version, deterministic test receipts and reviewer references. No secrets or raw PII in outputs. Validate budgets and failure states.

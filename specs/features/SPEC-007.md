@@ -11,7 +11,7 @@ Versioned agent/model/prompt/tool and eval dataset, usage metrics → scorecard 
 Run deterministic acceptance and GEAP agent trajectory evaluation; independent holdout labels and seeded faults. Record latency/cost and security denies without raw sensitive logs. Compare shadow outcomes against current gate; qualify clients/tenants individually; controlled migration ADR. No rollout on critical regression.
 
 ## Acceptance and oracle
-AT-10, AT-11, AT-13, AT-14, AT-16, AT-19, AT-20 — see `docs/06-assurance/acceptance-tests.md` for Given/When/Then. Expected results must be authored/reviewed by independent domain or control owners, not inferred from the implementation under test. Critical mutant missed or unauthorised action succeeds → suspend release. Restore/reconcile and prove prior version.
+AT-10, AT-11, AT-13, AT-14, AT-16, AT-19, AT-20 — see `docs/assurance/acceptance-tests.md` for Given/When/Then. Expected results must be authored/reviewed by independent domain or control owners, not inferred from the implementation under test. Critical mutant missed or unauthorised action succeeds → suspend release. Restore/reconcile and prove prior version.
 
 ## NFR and evidence
 Apply PRD NFRs and SEC-01–12 as relevant. Record job/trace IDs, source/spec/policy and tool version, deterministic test receipts and reviewer references. No secrets or raw PII in outputs. Validate budgets and failure states.

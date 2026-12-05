@@ -11,7 +11,7 @@ Trusted signed receipts, immutable job scope, policy version → signed technica
 Verify issuer, signature, digest, env/config, spec, suite, fixture, timestamps, attempts and completeness. Missing or failed required cases BLOCK; flaky/contradictory evidence never silently pass. REVIEW_REQUIRED for valid complete evidence with required approval outstanding. Distinct release authority. Sign decision with separate key; CI independently verifies exact bindings and validity.
 
 ## Acceptance and oracle
-AT-06, AT-07, AT-08, AT-12, AT-17 — see `docs/06-assurance/acceptance-tests.md` for Given/When/Then. Expected results must be authored/reviewed by independent domain or control owners, not inferred from the implementation under test. Forged, expired, stale, failed, cancelled or missing evidence blocks; model cannot change decision.
+AT-06, AT-07, AT-08, AT-12, AT-17 — see `docs/assurance/acceptance-tests.md` for Given/When/Then. Expected results must be authored/reviewed by independent domain or control owners, not inferred from the implementation under test. Forged, expired, stale, failed, cancelled or missing evidence blocks; model cannot change decision.
 
 ## NFR and evidence
 Apply PRD NFRs and SEC-01–12 as relevant. Record job/trace IDs, source/spec/policy and tool version, deterministic test receipts and reviewer references. No secrets or raw PII in outputs. Validate budgets and failure states.

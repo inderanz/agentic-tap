@@ -1,7 +1,7 @@
 # Replace placeholders with authorised bank team handles; rename only after review.
 * @example/atap-platform
-/docs/01-business/ @example/product @example/business-analysis
-/docs/04-architecture/ @example/architecture @example/atap-platform
-/docs/05-governance/ @example/security @example/risk
+/docs/business/ @example/product @example/business-analysis
+/docs/architecture/ @example/architecture @example/atap-platform
+/docs/governance/ @example/security @example/risk
 /specs/ @example/product @example/architecture
 /contracts/ @example/platform-api @example/security
