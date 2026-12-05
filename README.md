@@ -13,6 +13,7 @@ The ambition is not simply to make testers more productive. It is to make dedica
 ## Contents
 
 - [Why ATAP?](#why-atap)
+- [Target operating model and business impact](#target-operating-model-and-business-impact)
 - [Target architecture](#target-architecture)
 - [How ATAP works](#how-atap-works)
 - [Managed quality engineering capabilities](#managed-quality-engineering-capabilities)
@@ -75,11 +76,25 @@ ATAP does not replace the Product Owner's business accountability, independent s
 
 **Business context:** [Problem statement](docs/01-business/problem-statement.md) · [Current-state banking workflow](docs/02-as-is/current-state.md) · [Human tester personas, Tosca/Selenium/Playwright and ROI](docs/01-business/human-tester-persona-and-roi.md) · [Tester responsibility replacement matrix](docs/08-testing-role-replacement/responsibility-matrix.md)
 
+## Target operating model and business impact
+
+**Can a bank eventually operate qualified engineering squads without dedicated routine testers?** That is the strategic objective of ATAP, subject to independent quality, safety and economic qualification.
+
+![Illustrative operating model: a traditional squad with embedded manual testers, automation testers and a test lead evolves into an AI-enabled squad consuming shared ATAP capabilities, supported by shared specialists and independent assurance](docs/11-architecture-diagrams/images/atap-operating-model.png)
+
+*Operating model illustration — role composition and icon counts are illustrative, not a customer staffing model, a headcount reduction target or an approved workforce plan. The improvement indicators are intended outcomes, not measured results.*
+
+The Product Owner retains business accountability; the Business Analyst clarifies business requirements; developers own application quality and intervene for genuine technical exceptions. ATAP takes responsibility for coordinating routine testing activities. Shared specialist expertise and functionally independent assurance remain available and are engaged wherever required by policy, risk or regulation. Existing bank release controls remain in force.
+
+The shared platform makes testing capacity available across qualified squads without requiring each squad to operate its own testing function. The objective is lower **cost per accepted software change**, less routine human testing effort and faster actionable feedback, while maintaining or improving independently measured quality. These benefits must be established through matched human-versus-ATAP benchmarks, including developer effort, retained specialist effort, platform costs and escaped defects. Do not treat illustrative role counts as a financial saving or staffing commitment.
+
+See [tester responsibility mapping](docs/08-testing-role-replacement/responsibility-matrix.md), [ROI analysis](docs/01-business/human-tester-persona-and-roi.md) and [independent benchmark protocol](benchmarks/README.md).
+
 ## Target architecture
 
-![ATAP v0.3 target architecture: AI-SDLC clients, autonomous quality outcome service, control plane, GEAP agent orchestration and governance, quality intelligence, managed testing services, distributed execution, independent assurance, release authority and continuous improvement](docs/11-architecture-diagrams/images/atap-target-architecture.png)
+![ATAP target architecture: AI-SDLC clients, autonomous quality outcome service, control plane, Google Gemini Enterprise Agent Platform, adaptive quality intelligence, quality engineering capabilities, distributed execution, independent assurance, release authority and governed continuous improvement](docs/11-architecture-diagrams/images/atap-target-architecture.png)
 
-*Figure 1 — Logical target architecture, not a deployed topology. The image label “16 Managed Services” denotes the ATAP capability catalogue (one outcome entry point and 15 supporting capabilities), not 16 independently deployed services. The arrows represent the quality lifecycle; they do not grant agents direct deployment authority. Only a valid independent PASS may satisfy the applicable testing gate. BLOCK prevents promotion; REVIEW routes the case to its authorised owner. Existing bank change controls still apply.*
+*Figure 1 — Logical target architecture, not a deployed topology. Layer 6 groups testing capabilities into four plain-language activities: understand and plan, prepare for execution, execute and discover, and investigate and assure. These are logical responsibilities, not a prescribed number of services or agents. Google-native and optional knowledge capabilities are adopted where relevant and qualified. Only a valid independent PASS may satisfy the applicable testing gate. BLOCK prevents promotion; REVIEW routes the case to its authorised owner. Existing bank change controls still apply.*
 
 | Layer | Architectural responsibility |
 | --- | --- |
@@ -88,7 +103,7 @@ ATAP does not replace the Product Owner's business accountability, independent s
 | 3. Enterprise testing control plane | Deterministically enforces tenancy, authorisation, job lifecycle, idempotency, budgets, resource leases, cancellation and recovery. |
 | 4. GEAP agentic intelligence | ADK Quality Orchestrator and Gemini-powered specialist roles reason about requirements, impact, testing, exploration and failure resolution. Native Registry, Gateway, Identity, IAM Unified Access Policies, Model Armor and skills are used where qualified. |
 | 5. Quality intelligence | Approved source context and deterministic dependency traversal; qualified Knowledge Catalog, Spanner Graph/GraphRAG and document retrieval only where needed; protected rules/oracles. See the [expanded context architecture](#enterprise-context-and-quality-knowledge). |
-| 6. Managed testing services | A logical catalogue of 16 ATAP capabilities: one outcome entry point (SVC-15) and 15 supporting capabilities. This is not a deployment count or a list of Google products. |
+| 6. Quality engineering capabilities | Understand and plan; prepare for execution; execute and discover; investigate and assure. ATAP composes the relevant testing capabilities through the single outcome service. The detailed [capability catalogue](#managed-quality-engineering-capabilities) defines scope and traceability, not deployment boundaries. |
 | 7. Distributed execution fabric | Uses qualified GEAP Sandboxes, existing CI runners, Tosca, Selenium, Playwright and legacy adapters. Execution may remain in approved GCP, AWS, Azure, on-premises or mainframe environments. |
 | 8. Independent assurance | Verifies artifact identity, runner provenance, protected oracles, complete execution history and policy obligations. Agent-generated conclusions alone cannot establish a PASS. |
 | 9. Existing bank release authority | Existing CI/CD and change controls determine whether the independently assessed artifact may be promoted. ATAP does not autonomously deploy to production. |
